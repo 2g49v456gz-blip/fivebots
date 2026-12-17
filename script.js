@@ -1,5 +1,5 @@
 // Sæt jeres Discord-invite eller profil-link her. '#' er en pladsholder.
-const DISCORD_LINK = 'https://discord.gg/mFvRNuhq3';
+const DISCORD_LINK = 'https://discord.gg/mFvvRNuhq3';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
