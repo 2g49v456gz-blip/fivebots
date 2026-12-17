@@ -1,5 +1,6 @@
 // Sæt jeres Discord-invite eller profil-link her. '#' er en pladsholder.
-const DISCORD_LINK = 'https://discord.gg/mFvvRNuhq3';
+const DISCORD_LINK = 'https://discord.gg/mAXAzWcegF';
+const ORDER_DISCORD_LINK = 'https://discord.gg/FUgG5eAFzs';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -143,9 +144,10 @@ async function copyOrder() {
 }
 
 function setupDiscordLinks() {
-  const realLink = /^https?:\/\//i.test(DISCORD_LINK);
   document.querySelectorAll('[data-discord-link]').forEach((link) => {
-    link.href = DISCORD_LINK;
+    const href = link.closest('#bestilling') ? ORDER_DISCORD_LINK : DISCORD_LINK;
+    const realLink = /^https?:\/\//i.test(href);
+    link.href = href;
     if (realLink) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
