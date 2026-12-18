@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FiveBots – Discord-bots til FiveM</title>
-  <meta name="description" content="FiveBots laver Discord-bots til FiveM-servere. Vælg funktioner, betal én gang med MobilePay, og få botten med en dansk guide.">
-  <meta property="og:title" content="FiveBots – Discord-bots til FiveM">
-  <meta property="og:description" content="FiveBots laver Discord-bots til FiveM-servere. Vælg funktioner, betal én gang med MobilePay, og få botten med en dansk guide.">
-  <meta name="twitter:title" content="FiveBots – Discord-bots til FiveM">
+  <title>FiveBots – Discord-bots og Discord-servere</title>
+  <meta name="description" content="FiveBots laver Discord-bots og Discord-servere. Vælg funktioner eller en færdig server, og betal én gang med MobilePay.">
+  <meta property="og:title" content="FiveBots – Discord-bots og Discord-servere">
+  <meta property="og:description" content="FiveBots laver Discord-bots og Discord-servere. Vælg funktioner eller en færdig server, og betal én gang med MobilePay.">
+  <meta name="twitter:title" content="FiveBots – Discord-bots og Discord-servere">
   <meta name="theme-color" content="#07060f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='url(%23g)'%3E5%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -22,6 +22,7 @@
     </a>
     <nav class="nav" aria-label="Siden">
       <a href="#funktioner">Funktioner</a>
+      <a href="#servere">Servere</a>
       <a href="#saadan">Sådan virker det</a>
       <a href="#faq">Spørgsmål</a>
       <a class="nav-cta" href="#bestilling">Bestil</a>
@@ -37,6 +38,7 @@
         <p class="lead">Sæt din bot sammen her. Hver funktion koster 75 kr., og du betaler kun én gang.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#funktioner">Sammensæt din bot</a>
+          <a class="btn btn-ghost" href="#servere">Køb en Discord-server</a>
           <a class="btn btn-ghost" href="#saadan">Sådan virker det</a>
         </div>
       </div>
@@ -184,6 +186,104 @@
       </div>
     </section>
 
+    <section id="servere" class="section">
+      <div class="section-head reveal">
+        <p class="kicker">Discord-server</p>
+        <h2>Køb en Discord-server</h2>
+        <p>Vælg en færdig server, eller beskriv en custom. Valget lægges sammen med bot-funktionerne i bestillingen. Du betaler én gang med MobilePay. Intet abonnement.</p>
+      </div>
+
+      <fieldset class="server-picker">
+        <legend class="sr-only">Vælg en færdig Discord-server eller en custom</legend>
+        <div class="grid">
+          <label class="card reveal">
+            <input type="radio" name="discord-server" data-package="community" data-label="Færdig community-server">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="card-name">Færdig community-server</span>
+            <span class="card-price" data-server-price="community"></span>
+            <span class="card-desc">En server klar til et fællesskab.</span>
+            <ul class="include">
+              <li>Kategorier til info, chat og support</li>
+              <li>Kanaler til velkomst, regler, annonceringer og snak</li>
+              <li>Roller til medlemmer og staff</li>
+              <li>Regler og velkomstbesked</li>
+            </ul>
+          </label>
+
+          <label class="card reveal">
+            <input type="radio" name="discord-server" data-package="fivem" data-label="Færdig FiveM-Discord">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V6l8-3z"/><path d="M12 8v4M12 16h.01"/></svg>
+            </span>
+            <span class="card-name">Færdig FiveM-Discord</span>
+            <span class="card-price" data-server-price="fivem"></span>
+            <span class="card-desc">En Discord sat op til en FiveM-server.</span>
+            <ul class="include">
+              <li>Kategorier til info, whitelist, tickets og staff</li>
+              <li>Kanaler til regler, ansøgninger, status og support</li>
+              <li>Roller til spillere, whitelist og staff</li>
+              <li>Regler og velkomstbesked</li>
+            </ul>
+          </label>
+
+          <label class="card reveal">
+            <input type="radio" name="discord-server" data-package="gaming" data-label="Færdig gaming-server">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M8 12h4M10 10v4"/><circle class="dot" cx="16" cy="11.5" r="1"/><circle class="dot" cx="18.2" cy="13.4" r="1"/></svg>
+            </span>
+            <span class="card-name">Færdig gaming-server</span>
+            <span class="card-price" data-server-price="gaming"></span>
+            <span class="card-desc">En server til et gaming-fællesskab.</span>
+            <ul class="include">
+              <li>Kategorier til info, spil og voice</li>
+              <li>Kanaler til regler, hold-søgning og snak</li>
+              <li>Roller til spillere og staff</li>
+              <li>Regler og velkomstbesked</li>
+            </ul>
+          </label>
+        </div>
+
+        <div class="addon-wrap reveal">
+          <h3>Eller beskriv den selv</h3>
+          <label class="card card-addon">
+            <input type="radio" name="discord-server" data-package="custom" data-label="Custom Discord-server">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>
+            </span>
+            <span class="addon-copy">
+              <span class="card-name">Custom Discord-server</span>
+              <span class="card-desc">Skriv navn, type og ønsker, så sætter vi serveren op efter det.</span>
+            </span>
+            <span class="card-price" data-server-price="custom"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="panel server-details" id="server-details" hidden>
+        <div class="field">
+          <label for="discord-server-name">Navn på serveren</label>
+          <input id="discord-server-name" type="text" maxlength="80" autocomplete="off" placeholder="Hvad skal serveren hedde?">
+        </div>
+        <div class="field">
+          <label for="discord-server-type">Servertype</label>
+          <input id="discord-server-type" type="text" maxlength="80" autocomplete="off" placeholder="F.eks. community, FiveM eller gaming">
+        </div>
+        <div class="field">
+          <label for="discord-server-wishes">Ønsker</label>
+          <textarea id="discord-server-wishes" maxlength="800" rows="4" placeholder="Kategorier, kanaler, roller og andet, du vil have med"></textarea>
+        </div>
+        <p class="fine" id="custom-price-note"></p>
+      </div>
+
+      <button type="button" class="link-btn" id="clear-server" hidden>Fjern valgt server</button>
+    </section>
+
     <section id="saadan" class="section">
       <div class="section-head reveal">
         <p class="kicker">Forløb</p>
@@ -256,6 +356,10 @@
         <article class="panel reveal">
           <h3>Hvad skal jeg bruge?</h3>
           <p>Du kører botten selv på din egen PC eller VPS. Vi kan hjælpe med opsætningen.</p>
+        </article>
+        <article class="panel reveal">
+          <h3>Kan I også lave en Discord-server?</h3>
+          <p>Ja. Vælg en færdig server, eller beskriv en custom. Det er et engangskøb, og du betaler med MobilePay.</p>
         </article>
       </div>
     </section>

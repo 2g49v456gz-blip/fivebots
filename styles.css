@@ -41,7 +41,7 @@ img, svg { display: block; max-width: 100%; }
 
 a { color: inherit; }
 
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 
 :focus-visible {
   outline: 2px solid #93c5fd;
@@ -330,11 +330,72 @@ h1 {
 }
 
 .icon svg, .tick svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.icon svg .dot { fill: currentColor; stroke: none; }
 .tick svg { width: 14px; height: 14px; stroke: #07101f; stroke-width: 2.4; }
 
 .card-name { font-family: var(--display); font-weight: 600; font-size: 1.08rem; letter-spacing: -0.03em; }
 .card-price { color: #dbeafe; font-weight: 600; font-variant-numeric: tabular-nums; }
 .card-desc { font-size: 0.94rem; }
+
+.include {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.include li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.include li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #818cf8;
+}
+
+.server-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.server-details { margin-top: 16px; }
+
+.link-btn {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #dbeafe;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-btn:hover { color: white; }
 
 .tick {
   position: absolute;
@@ -373,7 +434,7 @@ h1 {
 
 .card-addon .icon { grid-area: icon; margin: 0; }
 .card-addon .addon-copy { grid-area: copy; display: flex; flex-direction: column; gap: 4px; }
-.card-addon .card-price { grid-area: price; font-family: var(--display); font-size: 1.2rem; }
+.card-addon .card-price { grid-area: price; font-family: var(--display); font-size: 1.2rem; white-space: nowrap; }
 
 .steps {
   list-style: none;
@@ -431,7 +492,19 @@ input[type="text"] {
   outline: none;
 }
 
-input[type="text"]:focus {
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 18, 0.45);
+  outline: none;
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+textarea:focus {
   border-color: rgba(147, 197, 253, 0.7);
   box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.18);
 }
