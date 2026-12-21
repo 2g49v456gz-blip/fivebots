@@ -2,7 +2,7 @@
 const DISCORD_LINK = 'https://discord.gg/mAXAzWcegF';
 const ORDER_DISCORD_LINK = 'https://discord.gg/FUgG5eAFzs';
 
-// Priser for Discord-servere, i kroner. Ret dem her.
+// Priser for Discord-servere og færdige bots, i kroner. Ret dem her.
 // custom vises som "fra X kr." og tæller med som minimum i totalen.
 const SERVER_PRICES = {
   community: 150,
@@ -11,14 +11,764 @@ const SERVER_PRICES = {
   custom: 200,
 };
 
+const READY_BOT_PRICES = {
+  gaming: 249,
+  community: 249,
+  fivem: 349,
+};
+
+const LANG_STORAGE_KEY = 'fivebots_lang';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const TRANSLATIONS = {
+  da: {
+    pageTitle: 'Køb Discord Bot & Færdig Discord Server (FiveM, Gaming & Community) — FiveBots.dk',
+    pageDesc: 'Køb færdige Discord-bots (Gaming, Community & FiveM) og komplette Discord-servere hos FiveBots.dk. Engangskøb uden abonnement — nem betaling med MobilePay.',
+    'nav.aria': 'Siden',
+    'nav.features': 'Funktioner',
+    'nav.servers': 'Servere',
+    'nav.readyBots': 'Færdige bots',
+    'nav.how': 'Sådan virker det',
+    'nav.faq': 'Spørgsmål',
+    'nav.langAria': 'Vælg sprog',
+    'nav.order': 'Bestil',
+    'hero.kicker': 'FiveM · Gaming · Community',
+    'hero.tagline': 'Discord-bots og færdige Discord-servere. Engangskøb, intet abonnement.',
+    'hero.lead': 'Sæt din egen bot sammen til 75 kr. pr. funktion, vælg en færdig bot-pakke, eller køb en komplet Discord-server klar til brug.',
+    'hero.ctaBot': 'Sammensæt din bot',
+    'hero.ctaServer': 'Køb en Discord-server',
+    'hero.ctaReady': 'Færdige bots',
+    'mock.badge': 'Eksempel',
+    'mock.title': 'Serverstatus',
+    'mock.online': 'Online',
+    'mock.sub': 'Spillere vises på din server',
+    'mock.tag1': 'Ansøgninger',
+    'mock.tag2': 'Tickets',
+    'mock.tag3': 'Whitelist',
+    'features.kicker': 'Konfigurator',
+    'features.title': 'Vælg funktioner',
+    'features.subtitle': 'Sæt flueben ved det, din server skal kunne. Prisen opdateres med det samme. Hver funktion koster 75 kr.',
+    'feat.applications.name': 'Ansøgninger',
+    'feat.applications.desc': 'Politi, EMS, mekaniker og bander. Der er knapper og en formular, og staff kan godkende eller afvise.',
+    'feat.tickets.name': 'Ticket-system',
+    'feat.tickets.desc': 'Support, rapporter og unban samlet i ét ticket-system.',
+    'feat.status.name': 'Serverstatus',
+    'feat.status.desc': 'Viser, om serveren er online eller offline, og hvor mange spillere der er på.',
+    'feat.whitelist.name': 'Whitelist',
+    'feat.whitelist.desc': 'Giver roller automatisk, når en spiller bliver godkendt.',
+    'feat.logs.name': 'Logs',
+    'feat.logs.desc': 'Bans, kicks og vigtige hændelser sendes til en staff-kanal.',
+    'feat.welcome.name': 'Velkomstbesked',
+    'feat.welcome.desc': 'Sender en velkomstbesked og giver automatisk en rolle.',
+    'feat.staff.name': 'Staff-panel',
+    'feat.staff.desc': 'Warn, ban og noter på spillere.',
+    'feat.giveaways.name': 'Giveaways og afstemninger',
+    'feat.giveaways.desc': 'Giveaways og afstemninger, som medlemmerne kan deltage i.',
+    'feat.jobs.name': 'Jobpanel',
+    'feat.jobs.desc': 'Politi, EMS og vagtplan.',
+    'addon.heading': 'Tilvalg',
+    'addon.setup.name': 'Hjælp til opsætning',
+    'addon.setup.desc': 'Vi hjælper dig med at få botten kørende på din egen PC eller server via skærmdeling på Discord.',
+    'servers.kicker': 'Discord-server',
+    'servers.title': 'Køb en Discord-server',
+    'servers.subtitle': 'Vælg en færdig server, eller beskriv en custom. Valget lægges sammen med bot-funktionerne i bestillingen. Du betaler én gang med MobilePay. Intet abonnement.',
+    'servers.legend': 'Vælg en færdig Discord-server eller en custom',
+    'srv.community.name': 'Færdig community-server',
+    'srv.community.desc': 'Komplet dansk community-server klar til medlemmer fra dag ét.',
+    'srv.community.b1': 'Strukturerede kategorier til info, fællesskab, medier, voice & support',
+    'srv.community.b2': 'Tekst- og voice-kanaler inkl. #velkommen, #regler, #snak, #giveaways & Lounge',
+    'srv.community.b3': 'Farvekodet rollehierarki med færdige rettigheder (Ejer, Staff, VIP, Medlem)',
+    'srv.community.b4': 'Færdigskrevne regler-, velkomst- og info-embeds i pænt design',
+    'srv.community.b5': 'Låst staff-område, log-kanaler og ticket-/support-opsætning',
+    'srv.fivem.name': 'Færdig FiveM-Discord',
+    'srv.fivem.desc': 'Professionel RP-server opsat fra bund til top til din FiveM-server.',
+    'srv.fivem.b1': 'Kategorier til info, serverstatus, whitelist, ansøgninger, tickets & staff',
+    'srv.fivem.b2': 'RP-kanaler til Politi, EMS, mekaniker, bander, nyheder & support-venterum',
+    'srv.fivem.b3': 'Komplet rollehierarki med farver & rettigheder (Ledelse, Staff, Whitelist, Jobs)',
+    'srv.fivem.b4': 'Færdigskrevne RP-regler, velkomst- og ansøgnings-embeds',
+    'srv.fivem.b5': 'Privat staff-sektion med staff-chat, logs, rapporter & staff-voice',
+    'srv.gaming.name': 'Færdig gaming-server',
+    'srv.gaming.desc': 'Klar-til-kamp gaming-server bygget til squads, spilroller og voice.',
+    'srv.gaming.b1': 'Kategorier til info, spilkanaler, LFG / find hold, clips & voice-rum',
+    'srv.gaming.b2': 'Tekst- og voice-kanaler til Duo, Trio, Squad, Turneringer & AFK',
+    'srv.gaming.b3': 'Farvekodede roller til spil, ranks, VIP, spillere og staff med rettigheder',
+    'srv.gaming.b4': 'Færdigskrevne regler-, velkomst- og spilrolle-embeds',
+    'srv.gaming.b5': 'Support-/ticket-kanal og låst staff-område med mod-logs',
+    'srv.custom.heading': 'Eller beskriv den selv',
+    'srv.custom.name': 'Custom Discord-server',
+    'srv.custom.desc': 'Skriv navn, type og ønsker, så sætter vi serveren op efter det.',
+    'srv.custom.fieldName': 'Navn på serveren',
+    'srv.custom.phName': 'Hvad skal serveren hedde?',
+    'srv.custom.fieldType': 'Servertype',
+    'srv.custom.phType': 'F.eks. community, FiveM eller gaming',
+    'srv.custom.fieldWishes': 'Ønsker',
+    'srv.custom.phWishes': 'Kategorier, kanaler, roller og andet, du vil have med',
+    'srv.clear': 'Fjern valgt server',
+    'card.detailsBtn': 'Se alt der følger med →',
+    'bots.kicker': 'Færdige bot-pakker',
+    'bots.title': 'Færdige Discord-bots',
+    'bots.subtitle': 'Skræddersyede færdige bots bygget specifikt til vores Gaming-, Community- og FiveM-servere — engangskøb uden abonnement.',
+    'bot.popular': 'Mest populær',
+    'bot.gaming.badge': 'Til Gaming-server (150 kr.)',
+    'bot.gaming.name': 'Gaming-server Bot',
+    'bot.gaming.desc': 'Færdig bot bygget til gaming-servere — klar med squads, spil-roller og aktivitet.',
+    'bot.gaming.b1': 'LFG / find hold-system med knapper og spilvalg',
+    'bot.gaming.b2': 'Spil-roller via reaktioner og knapper',
+    'bot.gaming.b3': 'Voice-tid, aktivitet & XP/level-system',
+    'bot.gaming.b4': 'Velkomstbeskeder, auto-roller og auto-moderation',
+    'bot.community.badge': 'Til Community-server (150 kr.)',
+    'bot.community.name': 'Community-server Bot',
+    'bot.community.desc': 'Færdig community-bot der holder gang i chatten, voice og medlemmerne.',
+    'bot.community.b1': 'Velkomstkort & automatiske start-roller',
+    'bot.community.b2': 'Voice-statistik, Top 3-lister & XP/level-system',
+    'bot.community.b3': 'Giveaways, ticket-support og forslagskanal',
+    'bot.community.b4': 'Auto-moderation og komplette staff-logs',
+    'bot.fivem.badge': 'Til FiveM Discord (200 kr.)',
+    'bot.fivem.name': 'FiveM-server Bot',
+    'bot.fivem.desc': 'Den komplette alt-i-én bot skræddersyet til vores FiveM-Discord.',
+    'bot.fivem.b1': 'Live FiveM serverstatus, spillerantal & connect-knap',
+    'bot.fivem.b2': 'Ansøgningssystem til Politi, EMS, mekaniker & bander',
+    'bot.fivem.b3': 'Whitelist-flow med automatisk rolletildeling',
+    'bot.fivem.b4': 'Ticket-support, detaljerede logs & staff-kommandoer',
+    'how.kicker': 'Forløb',
+    'how.title': 'Sådan virker det',
+    'how.subtitle': 'Fra flueben til en bot eller server, der kører. Fire trin, og du er i gang.',
+    'how.s1.title': 'Vælg pakker',
+    'how.s1.desc': 'Sæt flueben ved funktioner, en færdig bot eller en Discord-server.',
+    'how.s2.title': 'Send bestillingen',
+    'how.s2.desc': 'Kopiér teksten, og send den til os på Discord.',
+    'how.s3.title': 'Betal med MobilePay',
+    'how.s3.desc': 'Vi svarer, og du betaler én gang uden abonnement.',
+    'how.s4.title': 'Få leveret',
+    'how.s4.desc': 'Du får botten med en nem guide og én config-fil, eller serveren overdraget klar til brug.',
+    'order.kicker': 'Bestilling',
+    'order.title': 'Send din bestilling',
+    'order.subtitle': 'Skriv dit Discord-navn og servernavn. Kopiér bestillingen, og send den til os på Discord. Vi svarer, og du betaler med MobilePay.',
+    'order.discordLabel': 'Discord-navn',
+    'order.discordPh': 'Dit navn på Discord',
+    'order.serverLabel': 'Servernavn',
+    'order.totalLabel': 'I alt',
+    'order.copyBtn': 'Kopiér bestilling',
+    'order.copiedBtn': 'Kopieret',
+    'order.discordBtn': 'Skriv til os på Discord',
+    'order.fine': 'Teksten bliver kun kopieret til din udklipsholder. Vi gemmer den ikke her.',
+    'order.summaryTitle': 'Opsummering',
+    'faq.kicker': 'FAQ',
+    'faq.title': 'Spørgsmål og svar',
+    'faq.q1': 'Er det et abonnement?',
+    'faq.a1': 'Nej. Det er et engangskøb. Du betaler én gang, og der er intet abonnement.',
+    'faq.q2': 'Hvad skal jeg bruge?',
+    'faq.a2': 'Du kører botten selv på din egen PC eller VPS. Vi kan hjælpe med opsætningen over skærmdeling.',
+    'faq.q3': 'Kan I også lave en Discord-server?',
+    'faq.a3': 'Ja. Vælg en færdig server, eller beskriv en custom. Du kan også tilføje en færdig bot, der passer direkte til serveren.',
+    'faq.q4': 'Virker de færdige bots på en eksisterende server?',
+    'faq.a4': 'Ja. De er bygget til vores færdige servere, men kan nemt tilpasses enhver eksisterende Discord-server i config-filen.',
+    'dock.aria': 'Din bestilling',
+    'modal.close': 'Luk',
+  },
+  en: {
+    pageTitle: 'Buy Discord Bot & Ready-Made Discord Server (FiveM, Gaming & Community) — FiveBots.dk',
+    pageDesc: 'Buy ready-made Discord bots (Gaming, Community & FiveM) and complete Discord servers from FiveBots.dk. One-time purchase, no subscription.',
+    'nav.aria': 'Page navigation',
+    'nav.features': 'Features',
+    'nav.servers': 'Servers',
+    'nav.readyBots': 'Ready-made bots',
+    'nav.how': 'How it works',
+    'nav.faq': 'FAQ',
+    'nav.langAria': 'Choose language',
+    'nav.order': 'Order',
+    'hero.kicker': 'FiveM · Gaming · Community',
+    'hero.tagline': 'Discord bots & ready-made Discord servers. One-time purchase, no subscription.',
+    'hero.lead': 'Build your own bot at 75 kr. per feature, pick a ready-made bot package, or get a complete Discord server ready from day one.',
+    'hero.ctaBot': 'Build your bot',
+    'hero.ctaServer': 'Buy a Discord server',
+    'hero.ctaReady': 'Ready-made bots',
+    'mock.badge': 'Preview',
+    'mock.title': 'Server status',
+    'mock.online': 'Online',
+    'mock.sub': 'Live player count on your server',
+    'mock.tag1': 'Applications',
+    'mock.tag2': 'Tickets',
+    'mock.tag3': 'Whitelist',
+    'features.kicker': 'Configurator',
+    'features.title': 'Pick features',
+    'features.subtitle': 'Check the features your server needs. The total updates instantly. Every feature is 75 kr.',
+    'feat.applications.name': 'Applications',
+    'feat.applications.desc': 'Police, EMS, mechanic & gangs. Interactive buttons and forms where staff can approve or deny.',
+    'feat.tickets.name': 'Ticket system',
+    'feat.tickets.desc': 'Support, player reports, and unban appeals in one organized ticket system.',
+    'feat.status.name': 'Server status',
+    'feat.status.desc': 'Shows whether your server is online or offline along with the live player count.',
+    'feat.whitelist.name': 'Whitelist',
+    'feat.whitelist.desc': 'Automatically assigns roles as soon as a player is approved.',
+    'feat.logs.name': 'Logs',
+    'feat.logs.desc': 'Bans, kicks, and important server events sent straight to your staff log channel.',
+    'feat.welcome.name': 'Welcome message',
+    'feat.welcome.desc': 'Sends a custom welcome message and automatically assigns a starter role.',
+    'feat.staff.name': 'Staff panel',
+    'feat.staff.desc': 'Warnings, bans, and staff notes on players.',
+    'feat.giveaways.name': 'Giveaways & polls',
+    'feat.giveaways.desc': 'Interactive giveaways and polls for your community members.',
+    'feat.jobs.name': 'Job panel',
+    'feat.jobs.desc': 'Police, EMS, and duty roster management.',
+    'addon.heading': 'Add-on',
+    'addon.setup.name': 'Setup help',
+    'addon.setup.desc': 'We help you get the bot running on your own PC or VPS over Discord screen share.',
+    'servers.kicker': 'Discord server',
+    'servers.title': 'Buy a Discord server',
+    'servers.subtitle': 'Choose a ready-made server or describe a custom one. Your choice combines with any bot selection. One-time payment via MobilePay — no subscription.',
+    'servers.legend': 'Choose a ready-made Discord server or a custom one',
+    'srv.community.name': 'Ready-made Community Server',
+    'srv.community.desc': 'Complete community Discord server ready for members from day one.',
+    'srv.community.b1': 'Structured categories for info, community, media, voice & support',
+    'srv.community.b2': 'Text & voice channels incl. #welcome, #rules, #chat, #giveaways & Lounge',
+    'srv.community.b3': 'Color-coded role hierarchy with permissions (Owner, Staff, VIP, Member)',
+    'srv.community.b4': 'Pre-written styled embeds for rules, welcome & server info',
+    'srv.community.b5': 'Locked staff area, log channels & ticket/support setup',
+    'srv.fivem.name': 'Ready-made FiveM Discord',
+    'srv.fivem.desc': 'Professional RP Discord built from the ground up for your FiveM server.',
+    'srv.fivem.b1': 'Categories for info, server status, whitelist, applications, tickets & staff',
+    'srv.fivem.b2': 'RP channels for Police, EMS, mechanics, gangs, news & support waiting room',
+    'srv.fivem.b3': 'Full color-coded role hierarchy & permissions (Management, Staff, Whitelist, Jobs)',
+    'srv.fivem.b4': 'Pre-written RP rules, welcome & application embeds',
+    'srv.fivem.b5': 'Private staff section with staff chat, logs, reports & staff voice',
+    'srv.gaming.name': 'Ready-made Gaming Server',
+    'srv.gaming.desc': 'Battle-ready gaming Discord built for squads, game roles & voice rooms.',
+    'srv.gaming.b1': 'Categories for info, game channels, LFG / find squad, clips & voice rooms',
+    'srv.gaming.b2': 'Text & voice channels for Duo, Trio, Squad, Tournaments & AFK',
+    'srv.gaming.b3': 'Color-coded roles for games, ranks, VIP, players & staff with permissions',
+    'srv.gaming.b4': 'Pre-written styled embeds for rules, welcome & game roles',
+    'srv.gaming.b5': 'Support/ticket channel and locked staff area with mod logs',
+    'srv.custom.heading': 'Or describe your own',
+    'srv.custom.name': 'Custom Discord Server',
+    'srv.custom.desc': 'Tell us your server name, type, and wishes — we build it to match.',
+    'srv.custom.fieldName': 'Server name',
+    'srv.custom.phName': 'What should the server be called?',
+    'srv.custom.fieldType': 'Server type',
+    'srv.custom.phType': 'E.g. community, FiveM or gaming',
+    'srv.custom.fieldWishes': 'Wishes',
+    'srv.custom.phWishes': 'Categories, channels, roles, and anything else you want included',
+    'srv.clear': 'Remove selected server',
+    'card.detailsBtn': 'View full details →',
+    'bots.kicker': 'Ready-made bot packages',
+    'bots.title': 'Ready-made Discord Bots',
+    'bots.subtitle': 'Purpose-built bots tailored specifically for our Gaming, Community, and FiveM servers — one-time purchase, no subscription.',
+    'bot.popular': 'Most popular',
+    'bot.gaming.badge': 'For Gaming Server (150 kr.)',
+    'bot.gaming.name': 'Gaming Server Bot',
+    'bot.gaming.desc': 'Ready-made bot built for gaming servers — complete with squads, game roles & activity.',
+    'bot.gaming.b1': 'LFG / find squad system with buttons & game picker',
+    'bot.gaming.b2': 'Game roles via reactions and buttons',
+    'bot.gaming.b3': 'Voice time tracking, activity & XP/level system',
+    'bot.gaming.b4': 'Welcome messages, auto-roles & auto-moderation',
+    'bot.community.badge': 'For Community Server (150 kr.)',
+    'bot.community.name': 'Community Server Bot',
+    'bot.community.desc': 'Ready-made community bot that keeps chat, voice, and members active.',
+    'bot.community.b1': 'Welcome cards & automatic starter roles',
+    'bot.community.b2': 'Voice stats, Top 3 leaderboards & XP/level system',
+    'bot.community.b3': 'Giveaways, ticket support & suggestions channel',
+    'bot.community.b4': 'Auto-moderation & detailed staff logs',
+    'bot.fivem.badge': 'For FiveM Discord (200 kr.)',
+    'bot.fivem.name': 'FiveM Server Bot',
+    'bot.fivem.desc': 'The complete all-in-one bot tailored specifically for our FiveM Discord.',
+    'bot.fivem.b1': 'Live FiveM server status, player count & connect button',
+    'bot.fivem.b2': 'Application system for Police, EMS, mechanic & gangs',
+    'bot.fivem.b3': 'Whitelist workflow with automatic role assignment',
+    'bot.fivem.b4': 'Ticket support, detailed logs & staff commands',
+    'how.kicker': 'Process',
+    'how.title': 'How it works',
+    'how.subtitle': 'From selection to a live bot or server in four simple steps.',
+    'how.s1.title': 'Choose packages',
+    'how.s1.desc': 'Select individual features, a ready-made bot, or a Discord server.',
+    'how.s2.title': 'Send your order',
+    'how.s2.desc': 'Copy the order summary and send it to us on Discord.',
+    'how.s3.title': 'Pay with MobilePay',
+    'how.s3.desc': 'We reply quickly and you pay once — zero subscriptions.',
+    'how.s4.title': 'Get delivered',
+    'how.s4.desc': 'Receive your bot with a clear guide and one config file, or your server handed over ready to use.',
+    'order.kicker': 'Order',
+    'order.title': 'Send your order',
+    'order.subtitle': 'Enter your Discord username and server name. Copy the summary and send it to us on Discord. We reply and you pay via MobilePay.',
+    'order.discordLabel': 'Discord username',
+    'order.discordPh': 'Your Discord username',
+    'order.serverLabel': 'Server name',
+    'order.totalLabel': 'Total',
+    'order.copyBtn': 'Copy order',
+    'order.copiedBtn': 'Copied',
+    'order.discordBtn': 'Message us on Discord',
+    'order.fine': 'The text is only copied to your clipboard. We do not store it here.',
+    'order.summaryTitle': 'Summary',
+    'faq.kicker': 'FAQ',
+    'faq.title': 'Questions & answers',
+    'faq.q1': 'Is this a subscription?',
+    'faq.a1': 'No. It is a one-time purchase. You pay once and never again.',
+    'faq.q2': 'What do I need to run a bot?',
+    'faq.a2': 'You host the bot on your own PC or VPS. We can help you set it up over Discord screen share.',
+    'faq.q3': 'Can you also build a Discord server?',
+    'faq.a3': 'Yes. Pick a ready-made server or describe a custom one. You can also add a matching ready-made bot.',
+    'faq.q4': 'Do the ready-made bots work on an existing server?',
+    'faq.a4': 'Yes. They are tailored for our ready-made servers, and can easily be configured for any existing Discord server via the config file.',
+    'dock.aria': 'Your order',
+    'modal.close': 'Close',
+  },
+};
+
+const PACKAGE_DETAILS = {
+  'server-community': {
+    type: 'server',
+    selector: '#servere input[data-package="community"]',
+    price: SERVER_PRICES.community,
+    da: {
+      kicker: 'Færdig Discord-server · Engangskøb',
+      title: 'Færdig community-server',
+      selectLabel: 'Vælg denne pakke',
+      selectedLabel: 'Valgt ✓ (klik for at lukke)',
+      sections: [
+        {
+          title: 'Kategorier & tekstkanaler',
+          items: [
+            'INFO: #velkommen, #regler, #nyheder, #roller, #giveaways',
+            'FÆLLESSKAB: #snak, #medier-og-billeder, #memes, #forslag, #bot-kommandoer',
+            'SUPPORT: #åbn-ticket, #faq-og-hjælp',
+            'STAFF (låst): #staff-chat, #staff-annonceringer, #mod-logs, #join-leave-logs',
+          ],
+        },
+        {
+          title: 'Voice-kanaler',
+          items: [
+            'Lounge 1, Lounge 2 og Hyggesnak',
+            'Musik / Chill-rum og automatisk AFK-kanal',
+            'Privat Staff-voice kun for moderatorer og ledelse',
+          ],
+        },
+        {
+          title: 'Roller & rettigheder',
+          items: [
+            'Farvekodet hierarki: Ejer, Admin, Moderator, Helper, VIP / Booster, Aktivt Medlem, Medlem & Bot',
+            'Alle kanaler er låst og opsat med sikre rettigheder, så medlemmer kun kan se og skrive de rigtige steder',
+          ],
+        },
+        {
+          title: 'Færdigskrevne embeds',
+          items: [
+            'Pæne, færdige danske embeds til #regler, #velkommen, #roller og #åbn-ticket',
+            'Overdrages klar til brug — passer 1:1 sammen med vores Community-server Bot (249 kr.)',
+          ],
+        },
+      ],
+    },
+    en: {
+      kicker: 'Ready-made Discord Server · One-time purchase',
+      title: 'Ready-made Community Server',
+      selectLabel: 'Select this package',
+      selectedLabel: 'Selected ✓ (click to close)',
+      sections: [
+        {
+          title: 'Categories & text channels',
+          items: [
+            'INFO: #welcome, #rules, #announcements, #roles, #giveaways',
+            'COMMUNITY: #general-chat, #media, #memes, #suggestions, #bot-commands',
+            'SUPPORT: #open-ticket, #faq-help',
+            'STAFF (locked): #staff-chat, #staff-announcements, #mod-logs, #join-leave-logs',
+          ],
+        },
+        {
+          title: 'Voice channels',
+          items: [
+            'Lounge 1, Lounge 2, and Chill Hangout',
+            'Music / Chill room and automatic AFK channel',
+            'Private Staff voice channel for moderators and admins',
+          ],
+        },
+        {
+          title: 'Roles & permissions',
+          items: [
+            'Color-coded hierarchy: Owner, Admin, Moderator, Helper, VIP / Booster, Active Member, Member & Bot',
+            'Every channel pre-configured with clean, safe permissions',
+          ],
+        },
+        {
+          title: 'Pre-written embeds',
+          items: [
+            'Clean styled embeds ready in #rules, #welcome, #roles, and #open-ticket',
+            'Handed over ready to use — pairs 1:1 with our Community Server Bot (249 kr.)',
+          ],
+        },
+      ],
+    },
+  },
+  'server-fivem': {
+    type: 'server',
+    selector: '#servere input[data-package="fivem"]',
+    price: SERVER_PRICES.fivem,
+    da: {
+      kicker: 'Færdig Discord-server · Engangskøb',
+      title: 'Færdig FiveM-Discord',
+      selectLabel: 'Vælg denne pakke',
+      selectedLabel: 'Valgt ✓ (klik for at lukke)',
+      sections: [
+        {
+          title: 'Kategorier & tekstkanaler',
+          items: [
+            'INFO: #velkommen, #rp-regler, #nyheder, #changelog, #serverstatus',
+            'WHITELIST & ANSØGNINGER: #whitelist-info, #ansøg-politi, #ansøg-ems, #ansøg-mekaniker, #ansøg-bande',
+            'COMMUNITY: #snak, #rp-billeder, #handelsplads, #forslag',
+            'SUPPORT & STAFF (låst): #tickets, #rapporter, #staff-chat, #staff-logs, #ban-logs',
+          ],
+        },
+        {
+          title: 'Voice-kanaler',
+          items: [
+            'Support Venterum + Support 1 & Support 2',
+            'Whitelist-samtale rum og Off-duty Lounge',
+            'Låst Staff-voice og Ledelses-møderum',
+          ],
+        },
+        {
+          title: 'Roller & rettigheder',
+          items: [
+            'Komplet farvekodet RP-hierarki: Ejer, Ledelse, Head Staff, Staff, Support, Politi, EMS, Mekaniker, Bande, Whitelisted & Borger',
+            'Fuldt opsatte rettigheder på alle job-, whitelist- og staff-kanaler',
+          ],
+        },
+        {
+          title: 'Færdigskrevne embeds',
+          items: [
+            'Færdige RP-regler, velkomstbesked, ansøgnings-info og ticket-besked i gennemført stil',
+            'Bygget til at spille 100 % sammen med vores FiveM-server Bot (349 kr.)',
+          ],
+        },
+      ],
+    },
+    en: {
+      kicker: 'Ready-made Discord Server · One-time purchase',
+      title: 'Ready-made FiveM Discord',
+      selectLabel: 'Select this package',
+      selectedLabel: 'Selected ✓ (click to close)',
+      sections: [
+        {
+          title: 'Categories & text channels',
+          items: [
+            'INFO: #welcome, #rp-rules, #announcements, #changelog, #server-status',
+            'WHITELIST & APPLICATIONS: #whitelist-info, #apply-police, #apply-ems, #apply-mechanic, #apply-gang',
+            'COMMUNITY: #general-chat, #rp-media, #marketplace, #suggestions',
+            'SUPPORT & STAFF (locked): #tickets, #reports, #staff-chat, #staff-logs, #ban-logs',
+          ],
+        },
+        {
+          title: 'Voice channels',
+          items: [
+            'Support Waiting Room + Support 1 & Support 2',
+            'Whitelist Interview room and Off-duty Lounge',
+            'Locked Staff Voice and Management Meeting room',
+          ],
+        },
+        {
+          title: 'Roles & permissions',
+          items: [
+            'Full color-coded RP hierarchy: Owner, Management, Head Staff, Staff, Support, Police, EMS, Mechanic, Gang, Whitelisted & Citizen',
+            'Permissions locked down properly across all job, whitelist, and staff channels',
+          ],
+        },
+        {
+          title: 'Pre-written embeds',
+          items: [
+            'Styled RP rules, welcome embed, application info, and ticket panel ready to go',
+            'Designed to pair seamlessly with our FiveM Server Bot (349 kr.)',
+          ],
+        },
+      ],
+    },
+  },
+  'server-gaming': {
+    type: 'server',
+    selector: '#servere input[data-package="gaming"]',
+    price: SERVER_PRICES.gaming,
+    da: {
+      kicker: 'Færdig Discord-server · Engangskøb',
+      title: 'Færdig gaming-server',
+      selectLabel: 'Vælg denne pakke',
+      selectedLabel: 'Valgt ✓ (klik for at lukke)',
+      sections: [
+        {
+          title: 'Kategorier & tekstkanaler',
+          items: [
+            'INFO: #velkommen, #regler, #nyheder, #vælg-spilroller',
+            'GAMING & LFG: #find-hold-lfg, #cs2, #fortnite, #valorant, #gta-fivem, #clips-og-highlights',
+            'FÆLLESSKAB: #snak, #setup-billeder, #turneringer',
+            'SUPPORT & STAFF (låst): #tickets, #staff-chat, #mod-logs',
+          ],
+        },
+        {
+          title: 'Voice-kanaler',
+          items: [
+            'Duo 1–2 (max 2), Trio (max 3), Squad 1–2 (max 4–5)',
+            'Åben Gaming Lounge, Turnering-voice og AFK-kanal',
+            'Låst Staff-voice',
+          ],
+        },
+        {
+          title: 'Roller & rettigheder',
+          items: [
+            'Farvekodede roller: Ejer, Admin, Moderator, VIP, Spiller samt spil-roller (CS2, Fortnite, VALORANT, FiveM m.fl.)',
+            'Rettigheder og kanaladgang opsat fra start',
+          ],
+        },
+        {
+          title: 'Færdigskrevne embeds',
+          items: [
+            'Færdige embeds til regler, velkomst, spilroller og LFG-vejledning',
+            'Passer 1:1 sammen med vores Gaming-server Bot (249 kr.)',
+          ],
+        },
+      ],
+    },
+    en: {
+      kicker: 'Ready-made Discord Server · One-time purchase',
+      title: 'Ready-made Gaming Server',
+      selectLabel: 'Select this package',
+      selectedLabel: 'Selected ✓ (click to close)',
+      sections: [
+        {
+          title: 'Categories & text channels',
+          items: [
+            'INFO: #welcome, #rules, #announcements, #pick-game-roles',
+            'GAMING & LFG: #find-squad-lfg, #cs2, #fortnite, #valorant, #gta-fivem, #clips-highlights',
+            'COMMUNITY: #general-chat, #setup-pics, #tournaments',
+            'SUPPORT & STAFF (locked): #tickets, #staff-chat, #mod-logs',
+          ],
+        },
+        {
+          title: 'Voice channels',
+          items: [
+            'Duo 1–2 (max 2), Trio (max 3), Squad 1–2 (max 4–5)',
+            'Open Gaming Lounge, Tournament voice & AFK channel',
+            'Locked Staff voice',
+          ],
+        },
+        {
+          title: 'Roles & permissions',
+          items: [
+            'Color-coded roles: Owner, Admin, Moderator, VIP, Gamer plus game roles (CS2, Fortnite, VALORANT, FiveM & more)',
+            'Permissions and channel access cleanly configured from the start',
+          ],
+        },
+        {
+          title: 'Pre-written embeds',
+          items: [
+            'Ready-made embeds for rules, welcome, game roles, and LFG guide',
+            'Pairs 1:1 with our Gaming Server Bot (249 kr.)',
+          ],
+        },
+      ],
+    },
+  },
+  'bot-gaming': {
+    type: 'bot',
+    selector: '#faerdige-bots input[data-bot-id="gaming"]',
+    price: READY_BOT_PRICES.gaming,
+    da: {
+      kicker: 'Færdig Discord-bot · Engangskøb',
+      title: 'Gaming-server Bot',
+      selectLabel: 'Vælg denne bot',
+      selectedLabel: 'Valgt ✓ (klik for at lukke)',
+      sections: [
+        {
+          title: 'Kommandoer & funktioner',
+          items: [
+            'LFG / Find Hold (/lfg): Opret hold-opslag med spil, antal pladser og klik-knap for at joine',
+            'Spil-roller (/spilroller): Klikbare knapper & reaktioner så spillere selv vælger CS2, Fortnite, VALORANT, FiveM m.fl.',
+            'Voice-tid & aktivitet (/voicetid, /top): Tracker aktiv tid i voice-kanaler med leaderboard',
+            'XP & Level-system (/rank, /leaderboard): Optjen XP i chat og voice med automatiske rank-roller',
+            'Velkomstbeskeder & auto-rolle til nye medlemmer',
+            'Auto-moderation: Anti-spam, anti-invite links, bad-word filter samt /warn, /mute og /clear',
+          ],
+        },
+        {
+          title: 'Opsætning & betaling',
+          items: [
+            'Engangskøb på 249 kr. via MobilePay — intet månedligt abonnement',
+            'Bygget til vores Færdige gaming-server (150 kr.), men virker på alle Discord-servere',
+            'Leveres med dansk opsætningsguide og én simpel config-fil (valgfri opsætningshjælp via skærmdeling +50 kr.)',
+          ],
+        },
+      ],
+    },
+    en: {
+      kicker: 'Ready-made Discord Bot · One-time purchase',
+      title: 'Gaming Server Bot',
+      selectLabel: 'Select this bot',
+      selectedLabel: 'Selected ✓ (click to close)',
+      sections: [
+        {
+          title: 'Commands & features',
+          items: [
+            'LFG / Find Squad (/lfg): Create squad posts with game, open slots, and a one-click join button',
+            'Game Roles (/gameroles): Interactive buttons & reactions for CS2, Fortnite, VALORANT, FiveM & more',
+            'Voice Time & Activity (/voicetime, /top): Tracks active voice channel hours with leaderboards',
+            'XP & Level System (/rank, /leaderboard): Earn XP in chat and voice with automatic rank roles',
+            'Welcome messages & automatic starter role for new members',
+            'Auto-moderation: Anti-spam, anti-invite links, word filter plus /warn, /mute & /clear',
+          ],
+        },
+        {
+          title: 'Setup & payment',
+          items: [
+            'One-time purchase of 249 kr. via MobilePay — zero monthly subscription',
+            'Tailored for our Ready-made Gaming Server (150 kr.), works on any Discord server',
+            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
+          ],
+        },
+      ],
+    },
+  },
+  'bot-community': {
+    type: 'bot',
+    selector: '#faerdige-bots input[data-bot-id="community"]',
+    price: READY_BOT_PRICES.community,
+    da: {
+      kicker: 'Færdig Discord-bot · Engangskøb',
+      title: 'Community-server Bot',
+      selectLabel: 'Vælg denne bot',
+      selectedLabel: 'Valgt ✓ (klik for at lukke)',
+      sections: [
+        {
+          title: 'Kommandoer & funktioner',
+          items: [
+            'Velkomstkort & auto-roller: Sender et flot velkomst-embed og giver automatisk start-rolle',
+            'Voice-statistik & Top 3 (/voice, /top3): Live oversigt over mest aktive medlemmer i voice',
+            'XP & Level-system (/level, /leaderboard): Belønner aktiv snak med levels og roller',
+            'Giveaways (/giveaway): Opret giveaways med nedtælling, klik-knap og automatisk vindertrækning',
+            'Ticket-system (/ticket-panel): Private support-kanaler med luk- og transskriptions-knap',
+            'Forslagskanal (/forslag): Automatisk upvote/downvote-stemning og staff-status',
+            'Auto-moderation & staff-logs (slettede beskeder, joins/leaves, warns & bans)',
+          ],
+        },
+        {
+          title: 'Opsætning & betaling',
+          items: [
+            'Engangskøb på 249 kr. via MobilePay — intet månedligt abonnement',
+            'Bygget til vores Færdige community-server (150 kr.), men virker på alle Discord-servere',
+            'Leveres med dansk opsætningsguide og én simpel config-fil (valgfri opsætningshjælp via skærmdeling +50 kr.)',
+          ],
+        },
+      ],
+    },
+    en: {
+      kicker: 'Ready-made Discord Bot · One-time purchase',
+      title: 'Community Server Bot',
+      selectLabel: 'Select this bot',
+      selectedLabel: 'Selected ✓ (click to close)',
+      sections: [
+        {
+          title: 'Commands & features',
+          items: [
+            'Welcome Cards & Auto-roles: Styled welcome embed and automatic starter role on join',
+            'Voice Stats & Top 3 (/voice, /top3): Live tracking of your most active voice members',
+            'XP & Level System (/level, /leaderboard): Rewards active chatters with levels and roles',
+            'Giveaways (/giveaway): Countdown giveaways with button entry and automatic winner draw',
+            'Ticket System (/ticket-panel): Private support channels with close & transcript buttons',
+            'Suggestions (/suggest): Automatic upvote/downvote reactions and staff status updates',
+            'Auto-moderation & full staff logs (deleted messages, joins/leaves, warns & bans)',
+          ],
+        },
+        {
+          title: 'Setup & payment',
+          items: [
+            'One-time purchase of 249 kr. via MobilePay — zero monthly subscription',
+            'Tailored for our Ready-made Community Server (150 kr.), works on any Discord server',
+            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
+          ],
+        },
+      ],
+    },
+  },
+  'bot-fivem': {
+    type: 'bot',
+    selector: '#faerdige-bots input[data-bot-id="fivem"]',
+    price: READY_BOT_PRICES.fivem,
+    da: {
+      kicker: 'Mest populær · Færdig Discord-bot · Engangskøb',
+      title: 'FiveM-server Bot',
+      selectLabel: 'Vælg denne bot',
+      selectedLabel: 'Valgt ✓ (klik for at lukke)',
+      sections: [
+        {
+          title: 'Kommandoer & funktioner',
+          items: [
+            'Live FiveM Serverstatus: Opdaterer automatisk online/offline-status, spillerantal, kø og direkte connect-knap',
+            'Ansøgningssystem (/ansoeg-panel): Interaktive formularer til Politi, EMS, mekaniker og bander med Godkend / Afvis-knapper til staff',
+            'Whitelist-system (/whitelist): Strømlinet ansøgningsflow med automatisk whitelist-rolle ved godkendelse',
+            'Ticket-support (/ticket-panel): Kategorier til Support, Spiller-rapport og Unban inkl. gemt transskription',
+            'Detaljerede Staff-logs: Logger bans, kicks, warns, rolleforskel, slettede beskeder og tickets',
+            'Staff-kommandoer: /warn, /ban, /kick, /note, /annonce og spiller-historik samlet ét sted',
+          ],
+        },
+        {
+          title: 'Opsætning & betaling',
+          items: [
+            'Engangskøb på 349 kr. via MobilePay — intet månedligt abonnement',
+            'Bygget 1:1 til vores Færdige FiveM-Discord (200 kr.), men virker på alle FiveM Discord-servere',
+            'Leveres med dansk opsætningsguide og én simpel config-fil (valgfri opsætningshjælp via skærmdeling +50 kr.)',
+          ],
+        },
+      ],
+    },
+    en: {
+      kicker: 'Most popular · Ready-made Discord Bot · One-time purchase',
+      title: 'FiveM Server Bot',
+      selectLabel: 'Select this bot',
+      selectedLabel: 'Selected ✓ (click to close)',
+      sections: [
+        {
+          title: 'Commands & features',
+          items: [
+            'Live FiveM Server Status: Auto-updating online/offline embed, live player count, queue & direct connect button',
+            'Application System (/apply-panel): Interactive forms for Police, EMS, mechanic & gangs with Approve / Deny buttons for staff',
+            'Whitelist System (/whitelist): Smooth approval flow with automatic whitelist role assignment',
+            'Ticket Support (/ticket-panel): Categories for Support, Player Reports, and Unban Appeals with saved transcripts',
+            'Detailed Staff Logs: Logs bans, kicks, warns, role changes, deleted messages & ticket activity',
+            'Staff Commands: /warn, /ban, /kick, /note, /announce and player history in one place',
+          ],
+        },
+        {
+          title: 'Setup & payment',
+          items: [
+            'One-time purchase of 349 kr. via MobilePay — zero monthly subscription',
+            'Built 1:1 for our Ready-made FiveM Discord (200 kr.), works on any FiveM Discord server',
+            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
+          ],
+        },
+      ],
+    },
+  },
+};
+
+let currentLang = 'da';
+let activeModalId = null;
+let lastModalTrigger = null;
+
+function getInitialLang() {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'en' || saved === 'da') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'da';
+}
+
+function t(key) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.da[key] || key;
+}
 
 function kroner(amount) {
   return new Intl.NumberFormat('da-DK').format(amount) + ' kr.';
 }
 
 function priceLabel(amount, from) {
-  return (from ? 'fra ' : '') + kroner(amount);
+  const prefix = currentLang === 'en' ? 'from ' : 'fra ';
+  return (from ? prefix : '') + kroner(amount);
 }
 
 function clean(value) {
@@ -35,9 +785,18 @@ function cleanBlock(value) {
     .trim();
 }
 
+function itemLabel(input) {
+  if (input.dataset.featureId) return t('feat.' + input.dataset.featureId + '.name');
+  if (input.dataset.addonId) return t('addon.' + input.dataset.addonId + '.name');
+  if (input.dataset.botId) return t('bot.' + input.dataset.botId + '.name');
+  if (input.dataset.package) return t('srv.' + input.dataset.package + '.name');
+  return input.dataset.label || '';
+}
+
 function selected(kind) {
   return [...document.querySelectorAll(`input[data-kind="${kind}"]:checked`)].map((input) => ({
-    label: input.dataset.label,
+    id: input.dataset.botId || input.dataset.featureId || input.dataset.addonId || '',
+    label: itemLabel(input),
     price: Number(input.dataset.price),
   }));
 }
@@ -50,25 +809,29 @@ function selectedServer() {
   if (price == null) return null;
   return {
     id,
-    label: input.dataset.label,
+    label: itemLabel(input),
     price,
     from: id === 'custom',
   };
 }
 
-function countLabel(featureCount, hasSetup, hasServer) {
-  if (!hasServer) {
-    if (featureCount === 0 && hasSetup) return 'Kun opsætning';
-    if (featureCount === 0) return 'Ingen funktioner valgt';
-    const base = featureCount === 1 ? '1 funktion' : featureCount + ' funktioner';
-    return hasSetup ? base + ' + opsætning' : base;
+function countLabel(featureCount, readyBotCount, hasSetup, hasServer) {
+  const en = currentLang === 'en';
+  if (featureCount === 0 && readyBotCount === 0 && !hasServer) {
+    if (hasSetup) return en ? 'Setup help only' : 'Kun opsætning';
+    return en ? 'Nothing selected yet' : 'Ingen funktioner valgt';
   }
 
   const parts = [];
-  if (featureCount === 1) parts.push('1 funktion');
-  else if (featureCount > 1) parts.push(featureCount + ' funktioner');
-  if (hasSetup) parts.push('opsætning');
-  parts.push('Discord-server');
+  if (featureCount === 1) parts.push(en ? '1 feature' : '1 funktion');
+  else if (featureCount > 1) parts.push(featureCount + (en ? ' features' : ' funktioner'));
+
+  if (readyBotCount === 1) parts.push(en ? '1 ready-made bot' : '1 færdig bot');
+  else if (readyBotCount > 1) parts.push(readyBotCount + (en ? ' ready-made bots' : ' færdige bots'));
+
+  if (hasServer) parts.push(en ? 'Discord server' : 'Discord-server');
+  if (hasSetup) parts.push(en ? 'setup' : 'opsætning');
+
   return parts.join(' + ');
 }
 
@@ -81,50 +844,68 @@ function customDetails() {
 }
 
 function buildSummary() {
+  const en = currentLang === 'en';
   const features = selected('feature');
+  const readyBots = selected('ready-bot');
   const addons = selected('addon');
   const server = selectedServer();
   const discord = clean(document.getElementById('discord-name').value);
   const serverName = clean(document.getElementById('server-name').value);
   const details = server && server.from ? customDetails() : null;
-  const total = [...features, ...addons].reduce((sum, item) => sum + item.price, 0) + (server ? server.price : 0);
+  const total =
+    [...features, ...readyBots, ...addons].reduce((sum, item) => sum + item.price, 0) +
+    (server ? server.price : 0);
   const from = Boolean(server && server.from);
-  const lines = ['FiveBots-bestilling', '', 'Funktioner:'];
+  const lines = [en ? 'FiveBots Order' : 'FiveBots-bestilling'];
 
-  if (features.length === 0) lines.push('- (ingen valgt)');
-  features.forEach((item) => lines.push('- ' + item.label + ' (' + kroner(item.price) + ')'));
+  if (features.length > 0 || (readyBots.length === 0 && !server)) {
+    lines.push('', en ? 'Features:' : 'Funktioner:');
+    if (features.length === 0) lines.push(en ? '- (none selected)' : '- (ingen valgt)');
+    features.forEach((item) => lines.push('- ' + item.label + ' (' + kroner(item.price) + ')'));
+  }
+
+  if (readyBots.length > 0) {
+    lines.push('', en ? 'Ready-made Discord bots:' : 'Færdige Discord-bots:');
+    readyBots.forEach((item) => lines.push('- ' + item.label + ' (' + kroner(item.price) + ')'));
+  }
 
   if (addons.length > 0) {
-    lines.push('', 'Tilvalg:');
+    lines.push('', en ? 'Add-ons:' : 'Tilvalg:');
     addons.forEach((item) => lines.push('- ' + item.label + ' (' + kroner(item.price) + ')'));
   }
 
   if (server) {
-    lines.push('', 'Discord-server:');
+    lines.push('', en ? 'Discord server:' : 'Discord-server:');
     lines.push('- ' + server.label + ' (' + priceLabel(server.price, server.from) + ')');
     if (details) {
-      lines.push('  Navn: ' + (details.name || '—'));
+      lines.push((en ? '  Name: ' : '  Navn: ') + (details.name || '—'));
       lines.push('  Type: ' + (details.type || '—'));
-      lines.push('  Ønsker: ' + (details.wishes ? details.wishes.replace(/\n/g, '\n  ') : '—'));
+      lines.push((en ? '  Wishes: ' : '  Ønsker: ') + (details.wishes ? details.wishes.replace(/\n/g, '\n  ') : '—'));
     }
   }
 
   lines.push(
     '',
-    'I alt: ' + priceLabel(total, from),
+    (en ? 'Total: ' : 'I alt: ') + priceLabel(total, from),
     '',
-    'Discord-navn: ' + (discord || '—'),
-    'Server: ' + (serverName || '—')
+    (en ? 'Discord username: ' : 'Discord-navn: ') + (discord || '—'),
+    (en ? 'Server: ' : 'Server: ') + (serverName || '—')
   );
 
   if (from) {
-    lines.push('', 'Fra-pris: den endelige pris kan være højere og bekræftes på Discord, før der betales.');
+    lines.push(
+      '',
+      en
+        ? 'Starting price: the final price may be higher and is confirmed on Discord before payment.'
+        : 'Fra-pris: den endelige pris kan være højere og bekræftes på Discord, før der betales.'
+    );
   }
 
-  return { text: lines.join('\n'), total, from, features, addons, server, details, discord, serverName };
+  return { text: lines.join('\n'), total, from, features, readyBots, addons, server, details, discord, serverName };
 }
 
 function render() {
+  const en = currentLang === 'en';
   const state = buildSummary();
   const totalText = priceLabel(state.total, state.from);
   document.getElementById('summary').textContent = state.text;
@@ -132,26 +913,31 @@ function render() {
   document.getElementById('dock-total').textContent = totalText;
   document.getElementById('dock-count').textContent = countLabel(
     state.features.length,
+    state.readyBots.length,
     state.addons.length > 0,
     Boolean(state.server)
   );
 
+  const hasSelection = state.features.length > 0 || state.readyBots.length > 0 || Boolean(state.server);
   const dockButton = document.getElementById('dock-go');
-  if (state.features.length > 0 || state.server) {
-    dockButton.textContent = 'Bestil';
+  if (hasSelection) {
+    dockButton.textContent = en ? 'Order' : 'Bestil';
     dockButton.dataset.target = 'bestilling';
   } else {
-    dockButton.textContent = 'Vælg funktioner';
+    dockButton.textContent = en ? 'Pick features' : 'Vælg funktioner';
     dockButton.dataset.target = 'funktioner';
   }
 
   document.getElementById('server-details').hidden = !(state.server && state.server.from);
   document.getElementById('clear-server').hidden = !state.server;
 
-  const onlyReadyServer = state.server && !state.server.from && state.features.length === 0;
-  document.getElementById('server-name').placeholder = onlyReadyServer
-    ? 'Navnet på Discord-serveren'
-    : 'Navnet på din FiveM-server';
+  const hasFivem =
+    state.features.length > 0 ||
+    (state.server && state.server.id === 'fivem') ||
+    state.readyBots.some((b) => b.id === 'fivem');
+  document.getElementById('server-name').placeholder = hasFivem
+    ? (en ? 'Name of your FiveM server' : 'Navnet på din FiveM-server')
+    : (en ? 'Name of your Discord server' : 'Navnet på Discord-serveren');
 }
 
 function showStatus(message, kind) {
@@ -188,17 +974,30 @@ async function copyText(text) {
 }
 
 function missingCustom(details) {
-  if (!details.name) return { id: 'discord-server-name', message: 'Skriv navnet på Discord-serveren.' };
-  if (!details.type) return { id: 'discord-server-type', message: 'Skriv, hvilken type server du vil have.' };
-  if (!details.wishes) return { id: 'discord-server-wishes', message: 'Skriv, hvad serveren skal indeholde.' };
+  const en = currentLang === 'en';
+  if (!details.name) {
+    return { id: 'discord-server-name', message: en ? 'Enter the Discord server name.' : 'Skriv navnet på Discord-serveren.' };
+  }
+  if (!details.type) {
+    return { id: 'discord-server-type', message: en ? 'Enter which server type you want.' : 'Skriv, hvilken type server du vil have.' };
+  }
+  if (!details.wishes) {
+    return { id: 'discord-server-wishes', message: en ? 'Describe what the server should include.' : 'Skriv, hvad serveren skal indeholde.' };
+  }
   return null;
 }
 
 async function copyOrder() {
+  const en = currentLang === 'en';
   const state = buildSummary();
 
-  if (state.features.length === 0 && !state.server) {
-    showStatus('Vælg mindst én funktion eller en Discord-server.', 'err');
+  if (state.features.length === 0 && state.readyBots.length === 0 && !state.server) {
+    showStatus(
+      en
+        ? 'Select at least one feature, ready-made bot, or Discord server.'
+        : 'Vælg mindst én funktion, en færdig bot eller en Discord-server.',
+      'err'
+    );
     document.getElementById('funktioner').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     return;
   }
@@ -215,48 +1014,216 @@ async function copyOrder() {
     }
   }
 
-  const needsServerName = state.features.length > 0 || (state.server && !state.server.from);
+  const needsServerName = state.features.length > 0 || state.readyBots.length > 0 || (state.server && !state.server.from);
 
   if (!state.discord && needsServerName && !state.serverName) {
-    showStatus('Skriv dit Discord-navn og servernavn.', 'err');
+    showStatus(en ? 'Enter your Discord username and server name.' : 'Skriv dit Discord-navn og servernavn.', 'err');
     document.getElementById('discord-name').focus();
     return;
   }
 
   if (!state.discord) {
-    showStatus('Skriv dit Discord-navn.', 'err');
+    showStatus(en ? 'Enter your Discord username.' : 'Skriv dit Discord-navn.', 'err');
     document.getElementById('discord-name').focus();
     return;
   }
 
   if (needsServerName && !state.serverName) {
-    showStatus('Skriv servernavnet.', 'err');
+    showStatus(en ? 'Enter the server name.' : 'Skriv servernavnet.', 'err');
     document.getElementById('server-name').focus();
     return;
   }
 
   try {
     await copyText(state.text);
-    showStatus('Bestillingen er kopieret. Send den til os på Discord, så svarer vi.', 'ok');
+    showStatus(
+      en
+        ? 'Order copied! Send it to us on Discord and we will reply right away.'
+        : 'Bestillingen er kopieret. Send den til os på Discord, så svarer vi.',
+      'ok'
+    );
     const button = document.getElementById('copy-btn');
-    button.textContent = 'Kopieret';
+    button.textContent = t('order.copiedBtn');
     window.setTimeout(() => {
-      button.textContent = 'Kopiér bestilling';
+      button.textContent = t('order.copyBtn');
     }, 1800);
-  } catch (error) {
-    showStatus('Kunne ikke kopiere automatisk. Markér opsummeringen, og kopiér den selv.', 'err');
+  } catch {
+    showStatus(
+      en
+        ? 'Could not copy automatically. Please select and copy the summary manually.'
+        : 'Kunne ikke kopiere automatisk. Markér opsummeringen, og kopiér den selv.',
+      'err'
+    );
   }
 }
 
-function applyServerPrices() {
+function applyPrices() {
   document.querySelectorAll('[data-server-price]').forEach((el) => {
     const id = el.dataset.serverPrice;
     const price = SERVER_PRICES[id];
     if (price == null) return;
     el.textContent = priceLabel(price, id === 'custom');
   });
+
+  document.querySelectorAll('[data-bot-price]').forEach((el) => {
+    const id = el.dataset.botPrice;
+    const price = READY_BOT_PRICES[id];
+    if (price == null) return;
+    el.textContent = kroner(price);
+  });
+
   document.getElementById('custom-price-note').textContent =
-    'Prisen starter ved ' + kroner(SERVER_PRICES.custom) + '. Vi bekræfter den endelige pris på Discord, før du betaler.';
+    currentLang === 'en'
+      ? 'Pricing starts at ' + kroner(SERVER_PRICES.custom) + '. We confirm the final price on Discord before you pay.'
+      : 'Prisen starter ved ' + kroner(SERVER_PRICES.custom) + '. Vi bekræfter den endelige pris på Discord, før du betaler.';
+}
+
+function renderModalContent(packageId) {
+  const pkg = PACKAGE_DETAILS[packageId];
+  if (!pkg) return;
+  const copy = pkg[currentLang] || pkg.da;
+  const targetInput = document.querySelector(pkg.selector);
+  const isSelected = Boolean(targetInput && targetInput.checked);
+
+  document.getElementById('modal-kicker').textContent = copy.kicker;
+  document.getElementById('modal-title').textContent = copy.title;
+  document.getElementById('modal-price').textContent =
+    kroner(pkg.price) + (currentLang === 'en' ? ' — one-time purchase' : ' — engangskøb');
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = '';
+  copy.sections.forEach((sec) => {
+    const box = document.createElement('section');
+    box.className = 'modal-section';
+
+    const h3 = document.createElement('h3');
+    h3.textContent = sec.title;
+    box.appendChild(h3);
+
+    const ul = document.createElement('ul');
+    ul.className = 'modal-list';
+    sec.items.forEach((itemText) => {
+      const li = document.createElement('li');
+      li.textContent = itemText;
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    body.appendChild(box);
+  });
+
+  const selectBtn = document.getElementById('modal-select');
+  selectBtn.textContent = isSelected ? copy.selectedLabel : copy.selectLabel;
+}
+
+function openModal(packageId, triggerEl) {
+  if (!PACKAGE_DETAILS[packageId]) return;
+  activeModalId = packageId;
+  lastModalTrigger = triggerEl || document.activeElement;
+  renderModalContent(packageId);
+
+  const modal = document.getElementById('details-modal');
+  modal.hidden = false;
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  document.getElementById('modal-close').focus();
+}
+
+function closeModal() {
+  const modal = document.getElementById('details-modal');
+  if (modal.hidden) return;
+  modal.hidden = true;
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  activeModalId = null;
+  if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+    lastModalTrigger.focus();
+  }
+  lastModalTrigger = null;
+}
+
+function setupDetailsModal() {
+  document.querySelectorAll('.details-btn[data-details]').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openModal(btn.dataset.details, btn);
+    });
+  });
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-dismiss').addEventListener('click', closeModal);
+
+  document.getElementById('details-modal').addEventListener('click', (event) => {
+    if (event.target === event.currentTarget) closeModal();
+  });
+
+  document.getElementById('modal-select').addEventListener('click', () => {
+    if (!activeModalId) return;
+    const pkg = PACKAGE_DETAILS[activeModalId];
+    const targetInput = pkg && document.querySelector(pkg.selector);
+    if (targetInput && !targetInput.checked) {
+      targetInput.checked = true;
+      render();
+    }
+    closeModal();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && activeModalId) {
+      closeModal();
+    }
+  });
+}
+
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'da';
+  document.documentElement.lang = currentLang;
+  document.title = t('pageTitle');
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', t('pageDesc'));
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    const val = t(key);
+    if (val) el.setAttribute('placeholder', val);
+  });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.dataset.i18nAria;
+    const val = t(key);
+    if (val) el.setAttribute('aria-label', val);
+  });
+
+  document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+    const active = btn.dataset.lang === currentLang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+  } catch {
+    // ignore storage errors
+  }
+
+  applyPrices();
+  if (activeModalId) renderModalContent(activeModalId);
+  render();
+}
+
+function setupLanguageSwitcher() {
+  document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang);
+    });
+  });
 }
 
 function setupServerPicker() {
@@ -271,7 +1238,7 @@ function setupServerPicker() {
 function setupDiscordLinks() {
   document.querySelectorAll('[data-discord-link]').forEach((link) => {
     const href = link.closest('#bestilling') ? ORDER_DISCORD_LINK : DISCORD_LINK;
-    const realLink = /^https?:\/\//i.test(href);
+    const realLink = /^https?:///i.test(href);
     link.href = href;
     if (realLink) {
       link.target = '_blank';
@@ -309,6 +1276,7 @@ document.getElementById('order-form').addEventListener('submit', (event) => {
 document.getElementById('funktioner').addEventListener('change', render);
 document.getElementById('servere').addEventListener('change', render);
 document.getElementById('servere').addEventListener('input', render);
+document.getElementById('faerdige-bots').addEventListener('change', render);
 ['discord-name', 'server-name'].forEach((id) => {
   document.getElementById(id).addEventListener('input', render);
 });
@@ -321,8 +1289,9 @@ document.getElementById('dock-go').addEventListener('click', () => {
   });
 });
 
-applyServerPrices();
 setupServerPicker();
 setupDiscordLinks();
+setupDetailsModal();
+setupLanguageSwitcher();
 setupReveal();
-render();
+applyLanguage(getInitialLang());
