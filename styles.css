@@ -723,7 +723,7 @@ textarea:focus {
 }
 
 .card-customize {
-  margin: 10px 0 0;
+  margin: auto 0 0;
   padding: 8px 10px;
   border-radius: 12px;
   border: 1px solid rgba(147, 197, 253, 0.18);
@@ -760,7 +760,7 @@ textarea:focus {
 .details-btn {
   position: relative;
   z-index: 2;
-  margin-top: auto;
+  margin-top: 8px;
   padding: 12px 0 2px;
   border: 0;
   background: none;
