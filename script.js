@@ -36,6 +36,7 @@ const TRANSLATIONS = {
     'nav.servers': 'Servere',
     'nav.readyBots': 'Samlede pakker',
     'nav.how': 'Sådan virker det',
+    'nav.reviews': 'Anmeldelser',
     'nav.faq': 'Spørgsmål',
     'nav.langAria': 'Vælg sprog',
     'nav.order': 'Forespørg',
@@ -168,6 +169,14 @@ const TRANSLATIONS = {
     'order.discordBtn': 'Skriv til os på Discord',
     'order.fine': 'Teksten bliver kun kopieret til din udklipsholder. At sende den på Discord er en uforpligtende forespørgsel, indtil aftale og betaling med MobilePay.',
     'order.summaryTitle': 'Opsummering af forespørgslen',
+    'reviews.kicker': 'Kundeanmeldelser',
+    'reviews.title': 'Hvad kunderne siger',
+    'reviews.subtitle': 'Kun verificerede anmeldelser fra kunder, der har købt hos FiveBots og givet samtykke til, at anmeldelsen vises her.',
+    'reviews.empty': 'Ingen anmeldelser endnu — har du købt fra os? Brug /anmeldelse på vores Discord, så kommer din verificerede anmeldelse på siden (med dit samtykke).',
+    'reviews.emptyCta': 'Skriv til os på Discord',
+    'reviews.error': 'Anmeldelserne kunne ikke hentes lige nu. Prøv igen senere, eller skriv til os på Discord.',
+    'reviews.verified': 'Verificeret kunde',
+    'reviews.stars': '{n} ud af 5 stjerner',
     'faq.kicker': 'FAQ',
     'faq.title': 'Spørgsmål og svar',
     'faq.q1': 'Er det et abonnement?',
@@ -189,6 +198,7 @@ const TRANSLATIONS = {
     'nav.servers': 'Servers',
     'nav.readyBots': 'Complete bundles',
     'nav.how': 'How it works',
+    'nav.reviews': 'Reviews',
     'nav.faq': 'FAQ',
     'nav.langAria': 'Choose language',
     'nav.order': 'Inquire',
@@ -321,6 +331,14 @@ const TRANSLATIONS = {
     'order.discordBtn': 'Message us on Discord',
     'order.fine': 'The text is only copied to your clipboard. Sending it on Discord is a non-binding inquiry until agreement and MobilePay payment.',
     'order.summaryTitle': 'Inquiry summary',
+    'reviews.kicker': 'Customer Reviews',
+    'reviews.title': 'What customers say',
+    'reviews.subtitle': 'Only verified reviews from customers who bought from FiveBots and agreed to have the review shown here.',
+    'reviews.empty': 'No reviews yet — have you bought from us? Use /anmeldelse on our Discord, and your verified review will appear on the site (with your consent).',
+    'reviews.emptyCta': 'Message us on Discord',
+    'reviews.error': 'Reviews could not be loaded right now. Try again later, or message us on Discord.',
+    'reviews.verified': 'Verified customer',
+    'reviews.stars': '{n} out of 5 stars',
     'faq.kicker': 'FAQ',
     'faq.title': 'Questions & answers',
     'faq.q1': 'Is this a subscription?',
@@ -1442,6 +1460,7 @@ function applyLanguage(lang) {
   applyPrices();
   if (activeModalId) renderModalContent(activeModalId);
   render();
+  renderReviews();
 }
 
 function setupLanguageSwitcher() {
@@ -1474,6 +1493,150 @@ function setupDiscordLinks() {
     link.classList.add('is-pending');
     link.addEventListener('click', (event) => event.preventDefault());
   });
+}
+
+let reviewsState = { status: 'loading', items: [] };
+
+function normalizeReview(entry) {
+  if (!entry || typeof entry !== 'object') return null;
+  const author = typeof entry.author === 'string' ? entry.author.trim() : '';
+  const text = typeof entry.text === 'string' ? entry.text.trim() : '';
+  const ratingRaw = Number(entry.rating != null ? entry.rating : entry.stars);
+  const rating = Number.isFinite(ratingRaw) ? Math.round(ratingRaw) : 0;
+  if (!author || !text || rating < 1 || rating > 5) return null;
+  return {
+    author,
+    text,
+    rating,
+    date: typeof entry.date === 'string' ? entry.date.trim() : '',
+    verified: entry.verified === true,
+  };
+}
+
+function formatReviewDate(value) {
+  if (!value) return '';
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'da-DK', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
+function createDiscordCta(labelKey) {
+  const link = document.createElement('a');
+  link.className = 'btn btn-ghost';
+  link.href = DISCORD_LINK;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = t(labelKey);
+  return link;
+}
+
+function renderReviewStars(rating) {
+  const wrap = document.createElement('div');
+  wrap.className = 'review-stars';
+  wrap.setAttribute('aria-label', t('reviews.stars').replace('{n}', String(rating)));
+  for (let i = 1; i <= 5; i += 1) {
+    const star = document.createElement('span');
+    star.textContent = '★';
+    star.setAttribute('aria-hidden', 'true');
+    if (i > rating) star.className = 'is-empty';
+    wrap.appendChild(star);
+  }
+  return wrap;
+}
+
+function renderReviewCard(review) {
+  const card = document.createElement('article');
+  card.className = 'panel review-card';
+
+  const top = document.createElement('div');
+  top.className = 'review-card-top';
+  top.appendChild(renderReviewStars(review.rating));
+  if (review.verified) {
+    const badge = document.createElement('span');
+    badge.className = 'review-badge';
+    badge.textContent = t('reviews.verified');
+    top.appendChild(badge);
+  }
+  card.appendChild(top);
+
+  const text = document.createElement('p');
+  text.className = 'review-text';
+  text.textContent = review.text;
+  card.appendChild(text);
+
+  const meta = document.createElement('div');
+  meta.className = 'review-meta';
+  const author = document.createElement('span');
+  author.className = 'review-author';
+  author.textContent = review.author;
+  meta.appendChild(author);
+  const dateLabel = formatReviewDate(review.date);
+  if (dateLabel) {
+    const date = document.createElement('time');
+    if (/^\d{4}-\d{2}-\d{2}/.test(review.date)) date.dateTime = review.date;
+    date.textContent = dateLabel;
+    meta.appendChild(date);
+  }
+  card.appendChild(meta);
+  return card;
+}
+
+function renderReviewsMessage(messageKey) {
+  const box = document.createElement('div');
+  box.className = 'panel reviews-empty';
+  const message = document.createElement('p');
+  message.textContent = t(messageKey);
+  box.appendChild(message);
+  box.appendChild(createDiscordCta('reviews.emptyCta'));
+  return box;
+}
+
+function renderReviews() {
+  const root = document.getElementById('reviews-root');
+  if (!root) return;
+  root.replaceChildren();
+
+  if (reviewsState.status === 'loading') return;
+
+  if (reviewsState.status === 'error') {
+    root.appendChild(renderReviewsMessage('reviews.error'));
+    return;
+  }
+
+  if (!reviewsState.items.length) {
+    root.appendChild(renderReviewsMessage('reviews.empty'));
+    return;
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'reviews-grid';
+  reviewsState.items.forEach((review) => {
+    grid.appendChild(renderReviewCard(review));
+  });
+  root.appendChild(grid);
+}
+
+function loadReviews() {
+  reviewsState = { status: 'loading', items: [] };
+  renderReviews();
+  fetch('reviews.json?v=' + Date.now(), { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error('reviews fetch failed');
+      return response.json();
+    })
+    .then((data) => {
+      const items = Array.isArray(data) ? data.map(normalizeReview).filter(Boolean) : [];
+      reviewsState = { status: 'ready', items };
+      renderReviews();
+    })
+    .catch(() => {
+      reviewsState = { status: 'error', items: [] };
+      renderReviews();
+    });
 }
 
 function setupReveal() {
@@ -1521,3 +1684,4 @@ setupDetailsModal();
 setupLanguageSwitcher();
 setupReveal();
 applyLanguage(getInitialLang());
+loadReviews();
