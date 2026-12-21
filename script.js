@@ -17,8 +17,8 @@ const READY_BOT_PRICES = {
   fivem: 349,
 };
 
-// Normalpriser vises overstreget ved introtilbud. Checkout bruger READY_BOT_PRICES.
-const READY_BOT_OLD_PRICES = {
+// Senere priser vises som ærlig startpris-note. Checkout bruger READY_BOT_PRICES.
+const READY_BOT_LATER_PRICES = {
   gaming: 299,
   community: 299,
   fivem: 399,
@@ -115,8 +115,8 @@ const TRANSLATIONS = {
     'bots.kicker': 'Samlede pakker',
     'bots.title': 'Samlede pakker: Server + Bot',
     'bots.subtitle': 'Få både den færdige Discord-server og en skræddersyet bot samlet i én pakke — engangskøb uden abonnement.',
-    'bot.popular': 'Mest populær',
-    'bot.intro': 'Introtilbud · Spar 50 kr.',
+    'bot.popular': 'Anbefalet',
+    'bot.intro': 'Startpris',
     'bot.gaming.badge': 'Inkl. Færdig gaming-server (værdi 150 kr.)',
     'bot.gaming.name': 'Gaming-server + Bot',
     'bot.gaming.orderName': 'Gaming-server + Bot (samlet pakke)',
@@ -264,8 +264,8 @@ const TRANSLATIONS = {
     'bots.kicker': 'Complete bundles',
     'bots.title': 'Complete Bundles: Server + Bot',
     'bots.subtitle': 'Get both the ready-made Discord server and a tailored Discord bot together in one bundle — one-time purchase, no subscription.',
-    'bot.popular': 'Most popular',
-    'bot.intro': 'Intro offer · Save 50 DKK',
+    'bot.popular': 'Recommended',
+    'bot.intro': 'Launch price',
     'bot.gaming.badge': 'Includes Ready-made Gaming Server (150 DKK value)',
     'bot.gaming.name': 'Gaming Server + Bot',
     'bot.gaming.orderName': 'Gaming Server + Bot (complete bundle)',
@@ -582,7 +582,7 @@ const PACKAGE_DETAILS = {
     type: 'bot',
     selector: '#faerdige-bots input[data-bot-id="gaming"]',
     price: READY_BOT_PRICES.gaming,
-    oldPrice: READY_BOT_OLD_PRICES.gaming,
+    laterPrice: READY_BOT_LATER_PRICES.gaming,
     da: {
       kicker: 'Samlet pakke · Server + Bot · Engangskøb',
       title: 'Gaming-server + Bot',
@@ -613,7 +613,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Opsætning & betaling',
           items: [
-            'Introtilbud: 249 kr. i stedet for 299 kr. — spar 50 kr. Engangskøb via MobilePay, intet månedligt abonnement',
+            'Startpris: 249 kr. (senere 299 kr.). Engangskøb via MobilePay, intet månedligt abonnement',
             'Pakken indeholder både den færdige Discord gaming-server og den skræddersyede bot',
             'Leveres med dansk opsætningsguide og én simpel config-fil (valgfri opsætningshjælp via skærmdeling +50 kr.)',
           ],
@@ -650,7 +650,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Setup & payment',
           items: [
-            'Intro offer: 249 DKK instead of 299 DKK — save 50 DKK. One-time purchase via MobilePay, zero monthly subscription',
+            'Launch price: 249 DKK (later 299 DKK). One-time purchase via MobilePay, zero monthly subscription',
             'The bundle includes both the ready-made Discord Gaming Server and the tailored bot',
             'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
           ],
@@ -662,7 +662,7 @@ const PACKAGE_DETAILS = {
     type: 'bot',
     selector: '#faerdige-bots input[data-bot-id="community"]',
     price: READY_BOT_PRICES.community,
-    oldPrice: READY_BOT_OLD_PRICES.community,
+    laterPrice: READY_BOT_LATER_PRICES.community,
     da: {
       kicker: 'Samlet pakke · Server + Bot · Engangskøb',
       title: 'Community-server + Bot',
@@ -694,7 +694,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Opsætning & betaling',
           items: [
-            'Introtilbud: 249 kr. i stedet for 299 kr. — spar 50 kr. Engangskøb via MobilePay, intet månedligt abonnement',
+            'Startpris: 249 kr. (senere 299 kr.). Engangskøb via MobilePay, intet månedligt abonnement',
             'Pakken indeholder både den færdige Discord community-server og den skræddersyede bot',
             'Leveres med dansk opsætningsguide og én simpel config-fil (valgfri opsætningshjælp via skærmdeling +50 kr.)',
           ],
@@ -732,7 +732,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Setup & payment',
           items: [
-            'Intro offer: 249 DKK instead of 299 DKK — save 50 DKK. One-time purchase via MobilePay, zero monthly subscription',
+            'Launch price: 249 DKK (later 299 DKK). One-time purchase via MobilePay, zero monthly subscription',
             'The bundle includes both the ready-made Discord Community Server and the tailored bot',
             'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
           ],
@@ -744,9 +744,9 @@ const PACKAGE_DETAILS = {
     type: 'bot',
     selector: '#faerdige-bots input[data-bot-id="fivem"]',
     price: READY_BOT_PRICES.fivem,
-    oldPrice: READY_BOT_OLD_PRICES.fivem,
+    laterPrice: READY_BOT_LATER_PRICES.fivem,
     da: {
-      kicker: 'Mest populær · Samlet pakke · Server + Bot · Engangskøb',
+      kicker: 'Anbefalet · Samlet pakke · Server + Bot · Engangskøb',
       title: 'FiveM Discord + Bot',
       selectLabel: 'Vælg denne pakke',
       selectedLabel: 'Valgt ✓ (klik for at lukke)',
@@ -775,7 +775,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Opsætning & betaling',
           items: [
-            'Introtilbud: 349 kr. i stedet for 399 kr. — spar 50 kr. Engangskøb via MobilePay, intet månedligt abonnement',
+            'Startpris: 349 kr. (senere 399 kr.). Engangskøb via MobilePay, intet månedligt abonnement',
             'Pakken indeholder både den færdige FiveM-Discord og den skræddersyede bot',
             'Leveres med dansk opsætningsguide og én simpel config-fil (valgfri opsætningshjælp via skærmdeling +50 kr.)',
           ],
@@ -783,7 +783,7 @@ const PACKAGE_DETAILS = {
       ],
     },
     en: {
-      kicker: 'Most popular · Complete bundle · Server + Bot · One-time purchase',
+      kicker: 'Recommended · Complete bundle · Server + Bot · One-time purchase',
       title: 'FiveM Discord + Bot',
       selectLabel: 'Select this bundle',
       selectedLabel: 'Selected ✓ (click to close)',
@@ -812,7 +812,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Setup & payment',
           items: [
-            'Intro offer: 349 DKK instead of 399 DKK — save 50 DKK. One-time purchase via MobilePay, zero monthly subscription',
+            'Launch price: 349 DKK (later 399 DKK). One-time purchase via MobilePay, zero monthly subscription',
             'The bundle includes both the ready-made FiveM Discord and the tailored bot',
             'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
           ],
@@ -1157,11 +1157,11 @@ function applyPrices() {
     el.textContent = money(price);
   });
 
-  document.querySelectorAll('[data-bot-old-price]').forEach((el) => {
-    const id = el.dataset.botOldPrice;
-    const price = READY_BOT_OLD_PRICES[id];
+  document.querySelectorAll('[data-bot-later-price]').forEach((el) => {
+    const id = el.dataset.botLaterPrice;
+    const price = READY_BOT_LATER_PRICES[id];
     if (price == null) return;
-    el.textContent = money(price);
+    el.textContent = currentLang === 'en' ? '(later ' + money(price) + ')' : '(senere ' + kroner(price) + ')';
   });
 
   document.getElementById('custom-price-note').textContent =
@@ -1181,24 +1181,34 @@ function renderModalContent(packageId) {
   document.getElementById('modal-title').textContent = copy.title;
 
   const modalPrice = document.getElementById('modal-price');
+  const modalBadges = document.getElementById('modal-badges');
+  const modalRecommended = document.getElementById('modal-recommended');
   const modalIntro = document.getElementById('modal-intro');
   modalPrice.replaceChildren();
-  if (pkg.oldPrice) {
-    const oldPrice = document.createElement('s');
-    oldPrice.className = 'price-old';
-    oldPrice.textContent = money(pkg.oldPrice);
+  if (pkg.laterPrice) {
     const nowPrice = document.createElement('strong');
     nowPrice.className = 'price-now';
     nowPrice.textContent = money(pkg.price);
-    modalPrice.append(oldPrice, document.createTextNode(' '), nowPrice);
+    const laterPrice = document.createElement('span');
+    laterPrice.className = 'price-later';
+    laterPrice.textContent =
+      currentLang === 'en' ? '(later ' + money(pkg.laterPrice) + ')' : '(senere ' + kroner(pkg.laterPrice) + ')';
+    modalPrice.append(nowPrice, document.createTextNode(' '), laterPrice);
     modalPrice.append(document.createTextNode(currentLang === 'en' ? ' — one-time purchase' : ' — engangskøb'));
+    modalBadges.hidden = false;
     modalIntro.hidden = false;
     modalIntro.textContent = t('bot.intro');
+    const isRecommended = packageId === 'bot-fivem';
+    modalRecommended.hidden = !isRecommended;
+    modalRecommended.textContent = isRecommended ? t('bot.popular') : '';
   } else {
     modalPrice.textContent =
       kroner(pkg.price) + (currentLang === 'en' ? ' — one-time purchase' : ' — engangskøb');
+    modalBadges.hidden = true;
     modalIntro.hidden = true;
     modalIntro.textContent = '';
+    modalRecommended.hidden = true;
+    modalRecommended.textContent = '';
   }
 
   const body = document.getElementById('modal-body');
