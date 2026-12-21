@@ -1369,6 +1369,7 @@ function openModal(packageId, triggerEl) {
   modal.hidden = false;
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
+  document.getElementById('modal-body').scrollTop = 0;
   document.getElementById('modal-close').focus();
 }
 
