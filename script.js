@@ -1658,6 +1658,43 @@ function setupReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
+function visitReferrer() {
+  const raw = document.referrer;
+  if (!raw) return 'Direkte';
+  try {
+    const host = new URL(raw).hostname;
+    if (!host || host === window.location.hostname) return 'Direkte';
+    return host;
+  } catch {
+    return 'Direkte';
+  }
+}
+
+function logVisit() {
+  try {
+    if (sessionStorage.getItem('fivebots_visit_logged')) return;
+    sessionStorage.setItem('fivebots_visit_logged', '1');
+  } catch {
+    // sessionStorage blocked: still send once for this page load
+  }
+
+  try {
+    fetch('https://fivebots-visits.fcym9zbbr4.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: window.location.pathname + window.location.hash,
+        lang: currentLang === 'en' ? 'en' : 'da',
+        device: window.innerWidth <= 768 ? 'Mobil' : 'PC',
+        ref: visitReferrer(),
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // ignore logging errors so the page stays unaffected
+  }
+}
+
 document.getElementById('order-form').addEventListener('submit', (event) => {
   event.preventDefault();
   copyOrder();
@@ -1686,3 +1723,4 @@ setupLanguageSwitcher();
 setupReveal();
 applyLanguage(getInitialLang());
 loadReviews();
+logVisit();
