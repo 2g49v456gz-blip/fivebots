@@ -56,7 +56,7 @@ const TRANSLATIONS = {
     'features.title': 'Vælg funktioner',
     'features.subtitle': 'Sæt flueben ved det, din server skal kunne. Prisen opdateres med det samme. Hver funktion koster 75 kr. som engangsbetaling. Intet abonnement.',
     'feat.applications.name': 'Ansøgninger',
-    'feat.applications.desc': 'Politi, EMS, mekaniker og bander. Der er knapper og en formular, og staff kan godkende eller afvise.',
+    'feat.applications.desc': 'Politi, EMS, mekaniker og bander. Spillere skriver /ansøg på Discorden for at ansøge, og staff kan godkende eller afvise.',
     'feat.tickets.name': 'Ticket-system',
     'feat.tickets.desc': 'Support, rapporter og unban samlet i ét ticket-system.',
     'feat.status.name': 'Serverstatus',
@@ -89,7 +89,7 @@ const TRANSLATIONS = {
     'srv.community.b5': 'Låst staff-område, log-kanaler og ticket-/support-opsætning',
     'srv.fivem.name': 'Færdig FiveM-Discord',
     'srv.fivem.desc': 'Færdig RP-server opsat fra bund til top til din FiveM-server.',
-    'srv.fivem.b1': 'Kategorier til info, serverstatus, whitelist, ansøgninger, tickets & staff',
+    'srv.fivem.b1': 'Kategorier til info, serverstatus, whitelist, ansøgninger, tickets & staff. Med botten skriver spillere /ansøg for at ansøge',
     'srv.fivem.b2': 'RP-kanaler til Politi, EMS, mekaniker, bander, nyheder & support-venterum',
     'srv.fivem.b3': 'Komplet rollehierarki med farver & rettigheder (Ledelse, Staff, Whitelist, Jobs)',
     'srv.fivem.b4': 'Færdigskrevne RP-regler, velkomst- og ansøgnings-embeds',
@@ -112,6 +112,9 @@ const TRANSLATIONS = {
     'srv.custom.phWishes': 'Kategorier, kanaler, roller og andet, du vil have med',
     'srv.clear': 'Fjern valgt server',
     'card.detailsBtn': 'Se alt der følger med →',
+    'pkg.customizeKicker': 'Tilvalg',
+    'pkg.customizeCard': 'Små tilpasninger & tilvalg fra 10 kr. Endelig pris aftales uforpligtende på Discord.',
+    'pkg.customizeNote': 'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord. Forespørgslen er uforpligtende, indtil prisen er aftalt.',
     'bots.kicker': 'Samlede pakker',
     'bots.title': 'Samlede pakker: Server + Bot',
     'bots.subtitle': 'Få både den færdige Discord-server og en skræddersyet bot samlet i én pakke — engangskøb uden abonnement.',
@@ -138,8 +141,8 @@ const TRANSLATIONS = {
     'bot.fivem.orderName': 'FiveM Discord + Bot (samlet pakke)',
     'bot.fivem.desc': 'Komplet bundle: færdig FiveM-Discord og skræddersyet bot i én pakke — serveren er inkluderet i prisen.',
     'bot.fivem.b1': 'Inkl. komplet færdig FiveM-Discord med alle kategorier, kanaler, voice-kanaler, roller & embeds — sammen med den skræddersyede bot',
-    'bot.fivem.b2': 'Ansøgningssystem til Politi, EMS, mekaniker & bander',
-    'bot.fivem.b3': 'Whitelist-flow med automatisk rolletildeling',
+    'bot.fivem.b2': 'Spillere skriver /ansøg på Discorden for at ansøge til whitelist, Politi, EMS, mekaniker m.fl.',
+    'bot.fivem.b3': 'Whitelist-flow med /ansøg og automatisk rolletildeling',
     'bot.fivem.b4': 'Ticket-support, detaljerede logs & staff-kommandoer',
     'how.kicker': 'Forløb',
     'how.title': 'Sådan virker det',
@@ -206,7 +209,7 @@ const TRANSLATIONS = {
     'features.title': 'Pick features',
     'features.subtitle': 'Check the features your server needs. The total updates instantly. Every feature is 75 DKK as a one-time payment. No subscription.',
     'feat.applications.name': 'Applications',
-    'feat.applications.desc': 'Police, EMS, mechanic & gangs. Interactive buttons and forms where staff can approve or deny.',
+    'feat.applications.desc': 'Police, EMS, mechanic & gangs. Players type /ansøg on Discord — the slash-command to apply — and staff can approve or deny.',
     'feat.tickets.name': 'Ticket system',
     'feat.tickets.desc': 'Support, player reports, and unban appeals in one organized ticket system.',
     'feat.status.name': 'Server status',
@@ -239,7 +242,7 @@ const TRANSLATIONS = {
     'srv.community.b5': 'Locked staff area, log channels & ticket/support setup',
     'srv.fivem.name': 'Ready-made FiveM Discord',
     'srv.fivem.desc': 'Ready-made RP Discord built from the ground up for your FiveM server.',
-    'srv.fivem.b1': 'Categories for info, server status, whitelist, applications, tickets & staff',
+    'srv.fivem.b1': 'Categories for info, server status, whitelist, applications, tickets & staff. With the bot, players type /ansøg — the slash-command to apply',
     'srv.fivem.b2': 'RP channels for Police, EMS, mechanics, gangs, news & support waiting room',
     'srv.fivem.b3': 'Full color-coded role hierarchy & permissions (Management, Staff, Whitelist, Jobs)',
     'srv.fivem.b4': 'Pre-written RP rules, welcome & application embeds',
@@ -262,6 +265,9 @@ const TRANSLATIONS = {
     'srv.custom.phWishes': 'Categories, channels, roles, and anything else you want included',
     'srv.clear': 'Remove selected server',
     'card.detailsBtn': 'View full details →',
+    'pkg.customizeKicker': 'Add-on',
+    'pkg.customizeCard': 'Small customizations & add-ons from 10 DKK. Final price agreed non-bindingly on Discord.',
+    'pkg.customizeNote': 'Small customizations & add-ons from 10 DKK — want extra features or changes included? We\'ll confirm the final price on Discord. The inquiry is non-binding until the price is agreed.',
     'bots.kicker': 'Complete bundles',
     'bots.title': 'Complete Bundles: Server + Bot',
     'bots.subtitle': 'Get both the ready-made Discord server and a tailored Discord bot together in one bundle — one-time purchase, no subscription.',
@@ -288,8 +294,8 @@ const TRANSLATIONS = {
     'bot.fivem.orderName': 'FiveM Discord + Bot (complete bundle)',
     'bot.fivem.desc': 'Complete bundle: ready-made FiveM Discord and a tailored bot in one package — the server is included in the price.',
     'bot.fivem.b1': 'Includes the complete ready-made FiveM Discord: all categories, channels, voice channels, roles & embeds — together with the tailored bot',
-    'bot.fivem.b2': 'Application system for Police, EMS, mechanic & gangs',
-    'bot.fivem.b3': 'Whitelist workflow with automatic role assignment',
+    'bot.fivem.b2': 'Players type /ansøg on Discord — the slash-command to apply — for whitelist, Police, EMS, mechanic & more',
+    'bot.fivem.b3': 'Whitelist workflow with /ansøg and automatic role assignment',
     'bot.fivem.b4': 'Ticket support, detailed logs & staff commands',
     'how.kicker': 'Process',
     'how.title': 'How it works',
@@ -372,6 +378,13 @@ const PACKAGE_DETAILS = {
             'Overdrages klar til brug — eller få den inkluderet i den samlede pakke Community-server + Bot (249 kr.)',
           ],
         },
+        {
+          title: 'Tilpasninger & tilvalg',
+          items: [
+            'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord.',
+            'Den viste pris dækker den færdige server. Ekstra arbejde starter fra 10 kr., og den endelige pris aftales uforpligtende på Discord, før du betaler.',
+          ],
+        },
       ],
     },
     en: {
@@ -411,6 +424,13 @@ const PACKAGE_DETAILS = {
             'Handed over ready to use — or get it included in the Community Server + Bot bundle (249 DKK)',
           ],
         },
+        {
+          title: 'Customizations & add-ons',
+          items: [
+            'Small customizations & add-ons from 10 DKK — want extra tweaks or changes included? We\'ll confirm the final price on Discord.',
+            'The listed price covers the ready-made server. Extra work starts from 10 DKK, and the final price is agreed non-bindingly on Discord before you pay.',
+          ],
+        },
       ],
     },
   },
@@ -429,6 +449,7 @@ const PACKAGE_DETAILS = {
           items: [
             'INFO: #velkommen, #rp-regler, #nyheder, #changelog, #serverstatus',
             'WHITELIST & ANSØGNINGER: #whitelist-info, #ansøg-politi, #ansøg-ems, #ansøg-mekaniker, #ansøg-bande',
+            'Med FiveM-botten skriver spillere bare /ansøg på Discorden for at ansøge til whitelist, Politi, EMS, mekaniker m.fl.',
             'COMMUNITY: #snak, #rp-billeder, #handelsplads, #forslag',
             'SUPPORT & STAFF (låst): #tickets, #rapporter, #staff-chat, #staff-logs, #ban-logs',
           ],
@@ -455,6 +476,13 @@ const PACKAGE_DETAILS = {
             'Bygget til at passe sammen med botten — eller få serveren inkluderet i den samlede pakke FiveM Discord + Bot (349 kr.)',
           ],
         },
+        {
+          title: 'Tilpasninger & tilvalg',
+          items: [
+            'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord.',
+            'Den viste pris dækker den færdige server. Ekstra arbejde starter fra 10 kr., og den endelige pris aftales uforpligtende på Discord, før du betaler.',
+          ],
+        },
       ],
     },
     en: {
@@ -468,6 +496,7 @@ const PACKAGE_DETAILS = {
           items: [
             'INFO: #welcome, #rp-rules, #announcements, #changelog, #server-status',
             'WHITELIST & APPLICATIONS: #whitelist-info, #apply-police, #apply-ems, #apply-mechanic, #apply-gang',
+            'With the FiveM bot, players simply type /ansøg on Discord — the slash-command to apply — for whitelist, Police, EMS, mechanic & more',
             'COMMUNITY: #general-chat, #rp-media, #marketplace, #suggestions',
             'SUPPORT & STAFF (locked): #tickets, #reports, #staff-chat, #staff-logs, #ban-logs',
           ],
@@ -492,6 +521,13 @@ const PACKAGE_DETAILS = {
           items: [
             'Styled RP rules, welcome embed, application info, and ticket panel ready to go',
             'Designed to pair seamlessly with the bot — or get the server included in the FiveM Discord + Bot bundle (349 DKK)',
+          ],
+        },
+        {
+          title: 'Customizations & add-ons',
+          items: [
+            'Small customizations & add-ons from 10 DKK — want extra tweaks or changes included? We\'ll confirm the final price on Discord.',
+            'The listed price covers the ready-made server. Extra work starts from 10 DKK, and the final price is agreed non-bindingly on Discord before you pay.',
           ],
         },
       ],
@@ -538,6 +574,13 @@ const PACKAGE_DETAILS = {
             'Passer 1:1 sammen med botten — eller få serveren inkluderet i den samlede pakke Gaming-server + Bot (249 kr.)',
           ],
         },
+        {
+          title: 'Tilpasninger & tilvalg',
+          items: [
+            'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord.',
+            'Den viste pris dækker den færdige server. Ekstra arbejde starter fra 10 kr., og den endelige pris aftales uforpligtende på Discord, før du betaler.',
+          ],
+        },
       ],
     },
     en: {
@@ -577,6 +620,13 @@ const PACKAGE_DETAILS = {
             'Pairs 1:1 with the bot — or get the server included in the Gaming Server + Bot bundle (249 DKK)',
           ],
         },
+        {
+          title: 'Customizations & add-ons',
+          items: [
+            'Small customizations & add-ons from 10 DKK — want extra tweaks or changes included? We\'ll confirm the final price on Discord.',
+            'The listed price covers the ready-made server. Extra work starts from 10 DKK, and the final price is agreed non-bindingly on Discord before you pay.',
+          ],
+        },
       ],
     },
   },
@@ -610,6 +660,13 @@ const PACKAGE_DETAILS = {
             'XP & Level-system (/rank, /leaderboard): Optjen XP i chat og voice med automatiske rank-roller',
             'Velkomstbeskeder & auto-rolle til nye medlemmer',
             'Auto-moderation: Anti-spam, anti-invite links, bad-word filter samt /warn, /mute og /clear',
+          ],
+        },
+        {
+          title: 'Tilpasninger & tilvalg',
+          items: [
+            'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord.',
+            'Den viste pakkepris dækker den færdige server og bot. Ekstra arbejde starter fra 10 kr., og den endelige pris aftales uforpligtende på Discord, før du betaler.',
           ],
         },
         {
@@ -647,6 +704,13 @@ const PACKAGE_DETAILS = {
             'XP & Level System (/rank, /leaderboard): Earn XP in chat and voice with automatic rank roles',
             'Welcome messages & automatic starter role for new members',
             'Auto-moderation: Anti-spam, anti-invite links, word filter plus /warn, /mute & /clear',
+          ],
+        },
+        {
+          title: 'Customizations & add-ons',
+          items: [
+            'Small customizations & add-ons from 10 DKK — want extra tweaks or changes included? We\'ll confirm the final price on Discord.',
+            'The listed bundle price covers the ready-made server and bot. Extra work starts from 10 DKK, and the final price is agreed non-bindingly on Discord before you pay.',
           ],
         },
         {
@@ -694,6 +758,13 @@ const PACKAGE_DETAILS = {
           ],
         },
         {
+          title: 'Tilpasninger & tilvalg',
+          items: [
+            'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord.',
+            'Den viste pakkepris dækker den færdige server og bot. Ekstra arbejde starter fra 10 kr., og den endelige pris aftales uforpligtende på Discord, før du betaler.',
+          ],
+        },
+        {
           title: 'Opsætning & betaling',
           items: [
             'Startpris: 249 kr. (senere 299 kr.). Engangskøb via MobilePay, intet månedligt abonnement',
@@ -732,6 +803,13 @@ const PACKAGE_DETAILS = {
           ],
         },
         {
+          title: 'Customizations & add-ons',
+          items: [
+            'Small customizations & add-ons from 10 DKK — want extra tweaks or changes included? We\'ll confirm the final price on Discord.',
+            'The listed bundle price covers the ready-made server and bot. Extra work starts from 10 DKK, and the final price is agreed non-bindingly on Discord before you pay.',
+          ],
+        },
+        {
           title: 'Setup & payment',
           items: [
             'Launch price: 249 DKK (later 299 DKK). One-time purchase via MobilePay, zero monthly subscription',
@@ -767,11 +845,18 @@ const PACKAGE_DETAILS = {
           title: 'Kommandoer & funktioner',
           items: [
             'Live FiveM Serverstatus: Opdaterer automatisk online/offline-status, spillerantal, kø og direkte connect-knap',
-            'Ansøgningssystem (/ansoeg-panel): Interaktive formularer til Politi, EMS, mekaniker og bander med Godkend / Afvis-knapper til staff',
-            'Whitelist-system (/whitelist): Strømlinet ansøgningsflow med automatisk whitelist-rolle ved godkendelse',
+            'Ansøgningssystem: Spillere skriver bare /ansøg på Discorden for at ansøge til fx whitelist, Politi, EMS, mekaniker og bander. Staff får formularen med Godkend / Afvis-knapper',
+            'Whitelist-system: Spillere ansøger med /ansøg, og får automatisk whitelist-rollen ved godkendelse',
             'Ticket-support (/ticket-panel): Kategorier til Support, Spiller-rapport og Unban inkl. gemt transskription',
             'Detaljerede Staff-logs: Logger bans, kicks, warns, rolleforskel, slettede beskeder og tickets',
             'Staff-kommandoer: /warn, /ban, /kick, /note, /annonce og spiller-historik samlet ét sted',
+          ],
+        },
+        {
+          title: 'Tilpasninger & tilvalg',
+          items: [
+            'Små tilpasninger & tilvalg fra 10 kr. — vil du have ekstra funktioner eller ændringer med, skriver vi den endelige pris på Discord.',
+            'Den viste pakkepris dækker den færdige server og bot. Ekstra arbejde starter fra 10 kr., og den endelige pris aftales uforpligtende på Discord, før du betaler.',
           ],
         },
         {
@@ -804,11 +889,18 @@ const PACKAGE_DETAILS = {
           title: 'Commands & features',
           items: [
             'Live FiveM Server Status: Auto-updating online/offline embed, live player count, queue & direct connect button',
-            'Application System (/apply-panel): Interactive forms for Police, EMS, mechanic & gangs with Approve / Deny buttons for staff',
-            'Whitelist System (/whitelist): Smooth approval flow with automatic whitelist role assignment',
+            'Application system: Players simply type /ansøg on Discord — the slash-command to apply — for whitelist, Police, EMS, mechanic, gangs & more. Staff get the form with Approve / Deny buttons',
+            'Whitelist system: Players apply with /ansøg — the slash-command to apply — and get the whitelist role automatically when approved',
             'Ticket Support (/ticket-panel): Categories for Support, Player Reports, and Unban Appeals with saved transcripts',
             'Detailed Staff Logs: Logs bans, kicks, warns, role changes, deleted messages & ticket activity',
             'Staff Commands: /warn, /ban, /kick, /note, /announce and player history in one place',
+          ],
+        },
+        {
+          title: 'Customizations & add-ons',
+          items: [
+            'Small customizations & add-ons from 10 DKK — want extra tweaks or changes included? We\'ll confirm the final price on Discord.',
+            'The listed bundle price covers the ready-made server and bot. Extra work starts from 10 DKK, and the final price is agreed non-bindingly on Discord before you pay.',
           ],
         },
         {

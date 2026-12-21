@@ -722,6 +722,41 @@ textarea:focus {
   border-color: rgba(110, 231, 183, 0.38);
 }
 
+.card-customize {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  background: rgba(125, 211, 252, 0.06);
+  color: #c7d2fe;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.customize-note {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  background: linear-gradient(180deg, rgba(28, 32, 51, 0.92), rgba(18, 20, 31, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.customize-note-kicker {
+  margin: 0 0 6px;
+  color: #c7d2fe;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.customize-note p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
 .details-btn {
   position: relative;
   z-index: 2;
