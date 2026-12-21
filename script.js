@@ -38,10 +38,10 @@ const TRANSLATIONS = {
     'nav.how': 'Sådan virker det',
     'nav.faq': 'Spørgsmål',
     'nav.langAria': 'Vælg sprog',
-    'nav.order': 'Bestil',
+    'nav.order': 'Forespørg',
     'hero.kicker': 'FiveM · Gaming · Community',
     'hero.tagline': 'Discord-bots og færdige Discord-servere. Engangskøb, intet abonnement.',
-    'hero.lead': 'Sæt din egen bot sammen til 75 kr. pr. funktion, vælg en samlet pakke med server + bot, eller køb en komplet Discord-server klar til brug.',
+    'hero.lead': 'Sæt din egen bot sammen til 75 kr. pr. funktion, vælg en samlet pakke med server + bot, eller køb en komplet Discord-server klar til brug. Engangsbetaling, intet abonnement.',
     'hero.ctaBot': 'Sammensæt din bot',
     'hero.ctaServer': 'Køb en Discord-server',
     'hero.ctaReady': 'Samlede pakker',
@@ -54,7 +54,7 @@ const TRANSLATIONS = {
     'mock.tag3': 'Whitelist',
     'features.kicker': 'Konfigurator',
     'features.title': 'Vælg funktioner',
-    'features.subtitle': 'Sæt flueben ved det, din server skal kunne. Prisen opdateres med det samme. Hver funktion koster 75 kr.',
+    'features.subtitle': 'Sæt flueben ved det, din server skal kunne. Prisen opdateres med det samme. Hver funktion koster 75 kr. som engangsbetaling. Intet abonnement.',
     'feat.applications.name': 'Ansøgninger',
     'feat.applications.desc': 'Politi, EMS, mekaniker og bander. Der er knapper og en formular, og staff kan godkende eller afvise.',
     'feat.tickets.name': 'Ticket-system',
@@ -88,7 +88,7 @@ const TRANSLATIONS = {
     'srv.community.b4': 'Færdigskrevne regler-, velkomst- og info-embeds i pænt design',
     'srv.community.b5': 'Låst staff-område, log-kanaler og ticket-/support-opsætning',
     'srv.fivem.name': 'Færdig FiveM-Discord',
-    'srv.fivem.desc': 'Professionel RP-server opsat fra bund til top til din FiveM-server.',
+    'srv.fivem.desc': 'Færdig RP-server opsat fra bund til top til din FiveM-server.',
     'srv.fivem.b1': 'Kategorier til info, serverstatus, whitelist, ansøgninger, tickets & staff',
     'srv.fivem.b2': 'RP-kanaler til Politi, EMS, mekaniker, bander, nyheder & support-venterum',
     'srv.fivem.b3': 'Komplet rollehierarki med farver & rettigheder (Ledelse, Staff, Whitelist, Jobs)',
@@ -146,24 +146,25 @@ const TRANSLATIONS = {
     'how.subtitle': 'Fra flueben til en bot eller server, der kører. Fire trin, og du er i gang.',
     'how.s1.title': 'Vælg pakker',
     'how.s1.desc': 'Sæt flueben ved funktioner, en samlet pakke med server + bot eller en Discord-server.',
-    'how.s2.title': 'Send bestillingen',
-    'how.s2.desc': 'Kopiér teksten, og send den til os på Discord.',
+    'how.s2.title': 'Send en uforpligtende forespørgsel',
+    'how.s2.desc': 'Kopiér teksten, og send den til os på Discord. Det er en uforpligtende forespørgsel, indtil vi har aftalt leveringen.',
     'how.s3.title': 'Betal med MobilePay',
-    'how.s3.desc': 'Vi svarer, og du betaler én gang uden abonnement.',
+    'how.s3.desc': 'Når vi er enige om leveringen, betaler du én gang med MobilePay. Intet abonnement.',
     'how.s4.title': 'Få leveret',
     'how.s4.desc': 'Du får botten med en nem guide og én config-fil, eller serveren overdraget klar til brug.',
-    'order.kicker': 'Bestilling',
-    'order.title': 'Send din bestilling',
-    'order.subtitle': 'Skriv dit Discord-navn og servernavn. Kopiér bestillingen, og send den til os på Discord. Vi svarer, og du betaler med MobilePay.',
+    'order.kicker': 'Forespørgsel',
+    'order.title': 'Send en uforpligtende forespørgsel',
+    'order.subtitle': 'Skriv dit Discord-navn og servernavn. Kopiér teksten, og send den til os på Discord. Det er en uforpligtende forespørgsel, indtil vi har aftalt leveringen, og du har betalt én gang med MobilePay. Intet abonnement.',
     'order.discordLabel': 'Discord-navn',
     'order.discordPh': 'Dit navn på Discord',
     'order.serverLabel': 'Servernavn',
     'order.totalLabel': 'I alt',
-    'order.copyBtn': 'Kopiér bestilling',
+    'order.onceNote': 'Engangsbetaling i kr. Intet abonnement. Beløbet betales først, når vi har aftalt leveringen.',
+    'order.copyBtn': 'Kopiér forespørgsel',
     'order.copiedBtn': 'Kopieret',
     'order.discordBtn': 'Skriv til os på Discord',
-    'order.fine': 'Teksten bliver kun kopieret til din udklipsholder. Vi gemmer den ikke her.',
-    'order.summaryTitle': 'Opsummering',
+    'order.fine': 'Teksten bliver kun kopieret til din udklipsholder. At sende den på Discord er en uforpligtende forespørgsel, indtil aftale og betaling med MobilePay.',
+    'order.summaryTitle': 'Opsummering af forespørgslen',
     'faq.kicker': 'FAQ',
     'faq.title': 'Spørgsmål og svar',
     'faq.q1': 'Er det et abonnement?',
@@ -174,7 +175,7 @@ const TRANSLATIONS = {
     'faq.a3': 'Ja. Vælg en færdig server, eller beskriv en custom. Du kan også købe en samlet pakke, hvor den færdige Discord-server og botten følger med i samme pris.',
     'faq.q4': 'Virker de færdige bots på en eksisterende server?',
     'faq.a4': 'Ja. De er bygget til vores færdige servere, men kan nemt tilpasses enhver eksisterende Discord-server i config-filen.',
-    'dock.aria': 'Din bestilling',
+    'dock.aria': 'Din forespørgsel',
     'modal.close': 'Luk',
   },
   en: {
@@ -187,10 +188,10 @@ const TRANSLATIONS = {
     'nav.how': 'How it works',
     'nav.faq': 'FAQ',
     'nav.langAria': 'Choose language',
-    'nav.order': 'Order',
+    'nav.order': 'Inquire',
     'hero.kicker': 'FiveM · Gaming · Community',
     'hero.tagline': 'Discord bots & ready-made Discord servers. One-time purchase, no subscription.',
-    'hero.lead': 'Build your own bot at 75 kr. per feature, pick a complete Server + Bot bundle, or get a complete Discord server ready from day one.',
+    'hero.lead': 'Build your own bot at 75 DKK per feature, pick a complete Server + Bot bundle, or get a complete Discord server ready from day one. One-time payment, no subscription.',
     'hero.ctaBot': 'Build your bot',
     'hero.ctaServer': 'Buy a Discord server',
     'hero.ctaReady': 'Complete bundles',
@@ -203,7 +204,7 @@ const TRANSLATIONS = {
     'mock.tag3': 'Whitelist',
     'features.kicker': 'Configurator',
     'features.title': 'Pick features',
-    'features.subtitle': 'Check the features your server needs. The total updates instantly. Every feature is 75 kr.',
+    'features.subtitle': 'Check the features your server needs. The total updates instantly. Every feature is 75 DKK as a one-time payment. No subscription.',
     'feat.applications.name': 'Applications',
     'feat.applications.desc': 'Police, EMS, mechanic & gangs. Interactive buttons and forms where staff can approve or deny.',
     'feat.tickets.name': 'Ticket system',
@@ -237,7 +238,7 @@ const TRANSLATIONS = {
     'srv.community.b4': 'Pre-written styled embeds for rules, welcome & server info',
     'srv.community.b5': 'Locked staff area, log channels & ticket/support setup',
     'srv.fivem.name': 'Ready-made FiveM Discord',
-    'srv.fivem.desc': 'Professional RP Discord built from the ground up for your FiveM server.',
+    'srv.fivem.desc': 'Ready-made RP Discord built from the ground up for your FiveM server.',
     'srv.fivem.b1': 'Categories for info, server status, whitelist, applications, tickets & staff',
     'srv.fivem.b2': 'RP channels for Police, EMS, mechanics, gangs, news & support waiting room',
     'srv.fivem.b3': 'Full color-coded role hierarchy & permissions (Management, Staff, Whitelist, Jobs)',
@@ -295,24 +296,25 @@ const TRANSLATIONS = {
     'how.subtitle': 'From selection to a live bot or server in four simple steps.',
     'how.s1.title': 'Choose packages',
     'how.s1.desc': 'Select individual features, a complete Server + Bot bundle, or a Discord server.',
-    'how.s2.title': 'Send your order',
-    'how.s2.desc': 'Copy the order summary and send it to us on Discord.',
+    'how.s2.title': 'Send a non-binding inquiry',
+    'how.s2.desc': 'Copy the text and send it to us on Discord. This is a non-binding inquiry until we agree the delivery.',
     'how.s3.title': 'Pay with MobilePay',
-    'how.s3.desc': 'We reply quickly and you pay once — zero subscriptions.',
+    'how.s3.desc': 'Once we agree the delivery, you pay once via MobilePay. No subscription.',
     'how.s4.title': 'Get delivered',
     'how.s4.desc': 'Receive your bot with a clear guide and one config file, or your server handed over ready to use.',
-    'order.kicker': 'Order',
-    'order.title': 'Send your order',
-    'order.subtitle': 'Enter your Discord username and server name. Copy the summary and send it to us on Discord. We reply and you pay via MobilePay.',
+    'order.kicker': 'Inquiry',
+    'order.title': 'Send a non-binding inquiry',
+    'order.subtitle': 'Enter your Discord username and server name. Copy the text and send it to us on Discord. This is a non-binding inquiry until we agree the delivery and you pay once via MobilePay. No subscription.',
     'order.discordLabel': 'Discord username',
     'order.discordPh': 'Your Discord username',
     'order.serverLabel': 'Server name',
     'order.totalLabel': 'Total',
-    'order.copyBtn': 'Copy order',
+    'order.onceNote': 'One-time payment in DKK. No subscription. You pay only after we agree the delivery.',
+    'order.copyBtn': 'Copy inquiry',
     'order.copiedBtn': 'Copied',
     'order.discordBtn': 'Message us on Discord',
-    'order.fine': 'The text is only copied to your clipboard. We do not store it here.',
-    'order.summaryTitle': 'Summary',
+    'order.fine': 'The text is only copied to your clipboard. Sending it on Discord is a non-binding inquiry until agreement and MobilePay payment.',
+    'order.summaryTitle': 'Inquiry summary',
     'faq.kicker': 'FAQ',
     'faq.title': 'Questions & answers',
     'faq.q1': 'Is this a subscription?',
@@ -323,7 +325,7 @@ const TRANSLATIONS = {
     'faq.a3': 'Yes. Pick a ready-made server or describe a custom one. You can also buy a complete bundle where the ready-made Discord server and bot are included in the same price.',
     'faq.q4': 'Do the ready-made bots work on an existing server?',
     'faq.a4': 'Yes. They are tailored for our ready-made servers, and can easily be configured for any existing Discord server via the config file.',
-    'dock.aria': 'Your order',
+    'dock.aria': 'Your inquiry',
     'modal.close': 'Close',
   },
 };
@@ -450,7 +452,7 @@ const PACKAGE_DETAILS = {
           title: 'Færdigskrevne embeds',
           items: [
             'Færdige RP-regler, velkomstbesked, ansøgnings-info og ticket-besked i gennemført stil',
-            'Bygget til at spille 100 % sammen med botten — eller få serveren inkluderet i den samlede pakke FiveM Discord + Bot (349 kr.)',
+            'Bygget til at passe sammen med botten — eller få serveren inkluderet i den samlede pakke FiveM Discord + Bot (349 kr.)',
           ],
         },
       ],
@@ -652,7 +654,7 @@ const PACKAGE_DETAILS = {
           items: [
             'Launch price: 249 DKK (later 299 DKK). One-time purchase via MobilePay, zero monthly subscription',
             'The bundle includes both the ready-made Discord Gaming Server and the tailored bot',
-            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
+            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 DKK)',
           ],
         },
       ],
@@ -734,7 +736,7 @@ const PACKAGE_DETAILS = {
           items: [
             'Launch price: 249 DKK (later 299 DKK). One-time purchase via MobilePay, zero monthly subscription',
             'The bundle includes both the ready-made Discord Community Server and the tailored bot',
-            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
+            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 DKK)',
           ],
         },
       ],
@@ -814,7 +816,7 @@ const PACKAGE_DETAILS = {
           items: [
             'Launch price: 349 DKK (later 399 DKK). One-time purchase via MobilePay, zero monthly subscription',
             'The bundle includes both the ready-made FiveM Discord and the tailored bot',
-            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 kr.)',
+            'Delivered with a clear setup guide and one config file (optional screen-share setup help +50 DKK)',
           ],
         },
       ],
@@ -853,7 +855,7 @@ function money(amount) {
 
 function priceLabel(amount, from) {
   const prefix = currentLang === 'en' ? 'from ' : 'fra ';
-  return (from ? prefix : '') + kroner(amount);
+  return (from ? prefix : '') + money(amount);
 }
 
 function clean(value) {
@@ -941,12 +943,12 @@ function buildSummary() {
     [...features, ...readyBots, ...addons].reduce((sum, item) => sum + item.price, 0) +
     (server ? server.price : 0);
   const from = Boolean(server && server.from);
-  const lines = [en ? 'FiveBots Order' : 'FiveBots-bestilling'];
+  const lines = [en ? 'FiveBots inquiry' : 'FiveBots-forespørgsel'];
 
   if (features.length > 0 || (readyBots.length === 0 && !server)) {
     lines.push('', en ? 'Features:' : 'Funktioner:');
     if (features.length === 0) lines.push(en ? '- (none selected)' : '- (ingen valgt)');
-    features.forEach((item) => lines.push('- ' + item.label + ' (' + kroner(item.price) + ')'));
+    features.forEach((item) => lines.push('- ' + item.label + ' (' + money(item.price) + ')'));
   }
 
   if (readyBots.length > 0) {
@@ -956,7 +958,7 @@ function buildSummary() {
 
   if (addons.length > 0) {
     lines.push('', en ? 'Add-ons:' : 'Tilvalg:');
-    addons.forEach((item) => lines.push('- ' + item.label + ' (' + kroner(item.price) + ')'));
+    addons.forEach((item) => lines.push('- ' + item.label + ' (' + money(item.price) + ')'));
   }
 
   if (server) {
@@ -972,9 +974,14 @@ function buildSummary() {
   lines.push(
     '',
     (en ? 'Total: ' : 'I alt: ') + priceLabel(total, from),
+    en ? 'One-time payment. No subscription.' : 'Engangsbetaling. Intet abonnement.',
     '',
     (en ? 'Discord username: ' : 'Discord-navn: ') + (discord || '—'),
-    (en ? 'Server: ' : 'Server: ') + (serverName || '—')
+    (en ? 'Server: ' : 'Server: ') + (serverName || '—'),
+    '',
+    en
+      ? 'Non-binding inquiry: nothing is agreed until we confirm the delivery on Discord and you pay once via MobilePay.'
+      : 'Uforpligtende forespørgsel: intet er bindende, før vi har bekræftet leveringen på Discord, og du har betalt én gang med MobilePay.'
   );
 
   if (from) {
@@ -1006,7 +1013,7 @@ function render() {
   const hasSelection = state.features.length > 0 || state.readyBots.length > 0 || Boolean(state.server);
   const dockButton = document.getElementById('dock-go');
   if (hasSelection) {
-    dockButton.textContent = en ? 'Order' : 'Bestil';
+    dockButton.textContent = en ? 'Inquire' : 'Forespørg';
     dockButton.dataset.target = 'bestilling';
   } else {
     dockButton.textContent = en ? 'Pick features' : 'Vælg funktioner';
@@ -1123,8 +1130,8 @@ async function copyOrder() {
     await copyText(state.text);
     showStatus(
       en
-        ? 'Order copied! Send it to us on Discord and we will reply right away.'
-        : 'Bestillingen er kopieret. Send den til os på Discord, så svarer vi.',
+        ? 'Inquiry copied. Send it to us on Discord. This is non-binding until we agree the delivery and you pay once via MobilePay.'
+        : 'Forespørgslen er kopieret. Send den til os på Discord. Det er uforpligtende, indtil vi har aftalt leveringen, og du har betalt én gang med MobilePay.',
       'ok'
     );
     const button = document.getElementById('copy-btn');
@@ -1143,6 +1150,12 @@ async function copyOrder() {
 }
 
 function applyPrices() {
+  document.querySelectorAll('[data-fixed-price]').forEach((el) => {
+    const price = Number(el.dataset.fixedPrice);
+    if (!Number.isFinite(price)) return;
+    el.textContent = money(price);
+  });
+
   document.querySelectorAll('[data-server-price]').forEach((el) => {
     const id = el.dataset.serverPrice;
     const price = SERVER_PRICES[id];
@@ -1166,8 +1179,8 @@ function applyPrices() {
 
   document.getElementById('custom-price-note').textContent =
     currentLang === 'en'
-      ? 'Pricing starts at ' + kroner(SERVER_PRICES.custom) + '. We confirm the final price on Discord before you pay.'
-      : 'Prisen starter ved ' + kroner(SERVER_PRICES.custom) + '. Vi bekræfter den endelige pris på Discord, før du betaler.';
+      ? 'Pricing starts at ' + money(SERVER_PRICES.custom) + ' as a one-time payment. We confirm the final price on Discord before you pay. No subscription.'
+      : 'Prisen starter ved ' + kroner(SERVER_PRICES.custom) + ' som engangsbetaling. Vi bekræfter den endelige pris på Discord, før du betaler. Intet abonnement.';
 }
 
 function renderModalContent(packageId) {
@@ -1203,7 +1216,7 @@ function renderModalContent(packageId) {
     modalRecommended.textContent = isRecommended ? t('bot.popular') : '';
   } else {
     modalPrice.textContent =
-      kroner(pkg.price) + (currentLang === 'en' ? ' — one-time purchase' : ' — engangskøb');
+      money(pkg.price) + (currentLang === 'en' ? ' — one-time purchase' : ' — engangskøb');
     modalBadges.hidden = true;
     modalIntro.hidden = true;
     modalIntro.textContent = '';
