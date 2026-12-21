@@ -436,7 +436,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Voice-kanaler',
           items: [
-            'Support Venterum + Support 1 & Support 2',
+            'Support Venterum + Support 1–6',
             'Whitelist-samtale rum og Off-duty Lounge',
             'Låst Staff-voice og Ledelses-møderum',
           ],
@@ -475,7 +475,7 @@ const PACKAGE_DETAILS = {
         {
           title: 'Voice channels',
           items: [
-            'Support Waiting Room + Support 1 & Support 2',
+            'Support Waiting Room + Support 1–6',
             'Whitelist Interview room and Off-duty Lounge',
             'Locked Staff Voice and Management Meeting room',
           ],
@@ -758,7 +758,7 @@ const PACKAGE_DETAILS = {
           items: [
             'Den komplette færdige FiveM-Discord er inkluderet i prisen (værdi 200 kr.) — du får server og bot som én samlet pakke',
             'Kategorier & tekstkanaler: INFO, WHITELIST & ANSØGNINGER, COMMUNITY samt SUPPORT & STAFF (låst)',
-            'Voice-kanaler: Support Venterum, Support 1 & 2, Whitelist-samtale, Off-duty Lounge, låst Staff-voice og Ledelses-møderum',
+            'Voice-kanaler: Support Venterum, Support 1–6, Whitelist-samtale, Off-duty Lounge, låst Staff-voice og Ledelses-møderum',
             'Roller & rettigheder: komplet farvekodet RP-hierarki med Ledelse, Staff, Politi, EMS, Mekaniker, Bande, Whitelisted & Borger',
             'Færdigskrevne RP-regler, velkomstbesked, ansøgnings-info og ticket-besked',
           ],
@@ -795,7 +795,7 @@ const PACKAGE_DETAILS = {
           items: [
             'The complete ready-made FiveM Discord is included in the price (200 DKK value) — you get the server and bot as one bundle',
             'Categories & text channels: INFO, WHITELIST & APPLICATIONS, COMMUNITY, plus locked SUPPORT & STAFF',
-            'Voice channels: Support Waiting Room, Support 1 & 2, Whitelist Interview, Off-duty Lounge, locked Staff Voice, and Management Meeting room',
+            'Voice channels: Support Waiting Room, Support 1–6, Whitelist Interview, Off-duty Lounge, locked Staff Voice, and Management Meeting room',
             'Roles & permissions: full color-coded RP hierarchy with Management, Staff, Police, EMS, Mechanic, Gang, Whitelisted & Citizen',
             'Pre-written RP rules, welcome embed, application info, and ticket panel',
           ],
