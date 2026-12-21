@@ -488,10 +488,64 @@ h1 {
 .steps h3 { font-size: 1.05rem; margin-bottom: 6px; }
 .steps p { margin: 0; font-size: 0.94rem; }
 
-.order-grid, .faq {
+.order-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 48rem;
+}
+
+.faq-item {
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #1c2033 0%, #12141f 100%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #93c5fd;
+  border-bottom: 2px solid #93c5fd;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 22px 18px;
+  color: var(--muted);
 }
 
 .panel { padding: 22px; }
@@ -555,9 +609,6 @@ textarea:focus {
   line-height: 1.55;
   color: #e2e8f0;
 }
-
-.faq h3 { margin-bottom: 8px; font-size: 1.15rem; }
-.faq p { margin: 0; }
 
 .reviews-root { min-height: 8rem; }
 
@@ -713,7 +764,7 @@ textarea:focus {
 }
 
 @media (max-width: 720px) {
-  .hero, .grid, .steps, .order-grid, .faq { grid-template-columns: 1fr; }
+  .hero, .grid, .steps, .order-grid { grid-template-columns: 1fr; }
   .nav a:not(.nav-cta) { display: none; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { width: 100%; }
@@ -723,6 +774,8 @@ textarea:focus {
   }
   .site-header, .hero, .section, .site-footer { width: min(1120px, calc(100% - 24px)); }
   h1 { font-size: clamp(2.8rem, 16vw, 4.2rem); }
+  .faq-item summary { padding: 16px 18px; font-size: 1rem; }
+  .faq-item p { padding: 0 18px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
