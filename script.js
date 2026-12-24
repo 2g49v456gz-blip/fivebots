@@ -1269,6 +1269,7 @@ function render() {
 
   document.getElementById('server-details').hidden = !(state.server && state.server.from);
   document.getElementById('clear-server').hidden = !state.server;
+  syncServerAriaChecked();
 
   const hasFivem =
     state.features.length > 0 ||
@@ -1610,13 +1611,65 @@ function setupLanguageSwitcher() {
   });
 }
 
-function setupServerPicker() {
-  document.getElementById('clear-server').addEventListener('click', () => {
-    document.querySelectorAll('#servere input[data-package]').forEach((input) => {
-      input.checked = false;
-    });
-    render();
+function serverPackageInputs() {
+  return [...document.querySelectorAll('#servere input[name="discord-server"]')];
+}
+
+function syncServerAriaChecked() {
+  serverPackageInputs().forEach((input) => {
+    input.setAttribute('aria-checked', input.checked ? 'true' : 'false');
   });
+}
+
+function clearServerSelection() {
+  serverPackageInputs().forEach((input) => {
+    input.checked = false;
+  });
+  render();
+}
+
+function selectServerPackage(input) {
+  serverPackageInputs().forEach((other) => {
+    other.checked = other === input;
+  });
+  render();
+}
+
+function setupServerPicker() {
+  const radios = serverPackageInputs();
+  let checkedOnPointerDown = null;
+
+  radios.forEach((input) => {
+    input.addEventListener('pointerdown', () => {
+      checkedOnPointerDown = input.checked ? input : null;
+    });
+
+    input.addEventListener('click', () => {
+      if (checkedOnPointerDown === input) {
+        input.checked = false;
+        render();
+      }
+      checkedOnPointerDown = null;
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+
+      if (input.checked) {
+        event.preventDefault();
+        input.checked = false;
+        render();
+        return;
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        selectServerPackage(input);
+      }
+    });
+  });
+
+  document.getElementById('clear-server').addEventListener('click', clearServerSelection);
 }
 
 function setupDiscordLinks() {
