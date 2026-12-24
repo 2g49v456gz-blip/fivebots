@@ -37,6 +37,7 @@ const TRANSLATIONS = {
     pageTitle: 'Køb Discord bot & færdig Discord server — FiveM, skræddersyet bot | FiveBots.dk',
     pageDesc: 'Køb Discord bot og færdig Discord server hos FiveBots. Skræddersyet Discord bot fra 49 kr. pr. funktion, 20% rabat ved 4+ funktioner og max 299 kr. for alle. Færdige servere fra 150 kr., Server + Bot fra 249 kr. og FiveM Discord + Bot til 349 kr.',
     'nav.aria': 'Siden',
+    'nav.demo': 'Live demo',
     'nav.features': 'Funktioner',
     'nav.servers': 'Servere',
     'nav.readyBots': 'Samlede pakker',
@@ -48,7 +49,12 @@ const TRANSLATIONS = {
     'hero.kicker': 'FiveM · Gaming · Community',
     'hero.tagline': 'Discord-bots og færdige Discord-servere. Engangskøb, intet abonnement.',
     'hero.lead': 'Sæt din egen bot sammen til 49 kr. pr. funktion. Vælg 4+ og få 20% rabat — alle funktioner koster max 299 kr. Du kan også vælge en samlet pakke med server + bot, eller købe en komplet Discord-server klar til brug. Engangsbetaling, intet abonnement.',
+    'hero.ctaDemo': 'Prøv live demo',
     'hero.ctaBot': 'Sammensæt din bot',
+    'demo.kicker': 'Live demo',
+    'demo.title': 'Prøv botten og serveren live',
+    'demo.subtitle': 'Skriv jeres navn, klik rundt i Discord-visningen og se ansøgninger, tickets, XP og færdige servere — uden at logge ind.',
+    'demo.tabsAria': 'Live demo',
     'hero.ctaServer': 'Køb en Discord-server',
     'hero.ctaReady': 'Samlede pakker',
     'mock.badge': 'Eksempel',
@@ -228,6 +234,7 @@ const TRANSLATIONS = {
     pageTitle: 'Buy a Discord bot & ready-made Discord server — FiveM, custom bot | FiveBots.dk',
     pageDesc: 'Buy a Discord bot and ready-made Discord server from FiveBots. Custom Discord bot from 49 DKK per feature, 20% off with 4+ features, and max 299 DKK for all. Ready-made servers from 150 DKK, Server + Bot bundles from 249 DKK, and FiveM Discord + Bot for 349 DKK.',
     'nav.aria': 'Page navigation',
+    'nav.demo': 'Live demo',
     'nav.features': 'Features',
     'nav.servers': 'Servers',
     'nav.readyBots': 'Complete bundles',
@@ -239,7 +246,12 @@ const TRANSLATIONS = {
     'hero.kicker': 'FiveM · Gaming · Community',
     'hero.tagline': 'Discord bots & ready-made Discord servers. One-time purchase, no subscription.',
     'hero.lead': 'Build your own bot at 49 DKK per feature. Pick 4+ and get 20% off — all features cost max 299 DKK. You can also choose a complete Server + Bot bundle, or get a complete Discord server ready from day one. One-time payment, no subscription.',
+    'hero.ctaDemo': 'Try the live demo',
     'hero.ctaBot': 'Build your bot',
+    'demo.kicker': 'Live demo',
+    'demo.title': 'Try the bot and server live',
+    'demo.subtitle': 'Type your name, click around the Discord preview, and see applications, tickets, XP, and ready-made servers — no login needed.',
+    'demo.tabsAria': 'Live demo',
     'hero.ctaServer': 'Buy a Discord server',
     'hero.ctaReady': 'Complete bundles',
     'mock.badge': 'Preview',
@@ -1587,6 +1599,7 @@ function applyLanguage(lang) {
   if (activeModalId) renderModalContent(activeModalId);
   render();
   renderReviews();
+  if (typeof window.renderLiveDemo === 'function') window.renderLiveDemo();
 }
 
 function setupLanguageSwitcher() {
