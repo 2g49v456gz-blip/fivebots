@@ -19,7 +19,8 @@
   <meta name="theme-color" content="#07060f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='url(%23g)'%3E5%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="demo.css?v=9">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -210,6 +211,7 @@
       FiveBots
     </a>
     <nav class="nav" aria-label="Siden" data-i18n-aria="nav.aria">
+      <a href="#live-demo" data-i18n="nav.demo">Live demo</a>
       <a href="#funktioner" data-i18n="nav.features">Funktioner</a>
       <a href="#servere" data-i18n="nav.servers">Servere</a>
       <a href="#faerdige-bots" data-i18n="nav.readyBots">Samlede pakker</a>
@@ -232,7 +234,8 @@
         <p class="tagline" data-i18n="hero.tagline">Discord-bots og færdige Discord-servere. Engangskøb, intet abonnement.</p>
         <p class="lead" data-i18n="hero.lead">Sæt din egen bot sammen til 49 kr. pr. funktion. Vælg 4+ og få 20% rabat — alle funktioner koster max 299 kr. Du kan også vælge en samlet pakke med server + bot, eller købe en komplet Discord-server klar til brug. Engangsbetaling, intet abonnement.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#funktioner" data-i18n="hero.ctaBot">Sammensæt din bot</a>
+          <a class="btn btn-primary" href="#live-demo" data-i18n="hero.ctaDemo">Prøv live demo</a>
+          <a class="btn btn-ghost" href="#funktioner" data-i18n="hero.ctaBot">Sammensæt din bot</a>
           <a class="btn btn-ghost" href="#servere" data-i18n="hero.ctaServer">Køb en Discord-server</a>
           <a class="btn btn-ghost" href="#faerdige-bots" data-i18n="hero.ctaReady">Samlede pakker</a>
         </div>
@@ -281,6 +284,82 @@
           <h3 data-i18n="why.c3.title">Engangskøb, intet abonnement</h3>
           <p data-i18n="why.c3.desc">Betal én gang med MobilePay (max 299 kr. for fuld bot) i stedet for dyre månedlige eller 700 kr.+ standard-bots.</p>
         </article>
+      </div>
+    </section>
+
+    <section id="live-demo" class="section live-demo">
+      <div class="section-head reveal">
+        <p class="kicker" data-i18n="demo.kicker">Live demo</p>
+        <h2 data-i18n="demo.title">Prøv botten og serveren live</h2>
+        <p data-i18n="demo.subtitle">Skriv jeres navn, klik rundt i Discord-visningen og se ansøgninger, tickets, XP og færdige servere — uden at logge ind.</p>
+      </div>
+
+      <div class="demo-shell reveal">
+        <div class="demo-tabs" role="tablist" aria-label="Live demo" data-i18n-aria="demo.tabsAria">
+          <button type="button" class="demo-tab is-active" data-demo-tab="bot" data-demo-i18n="tabBot">🤖 Prøv Discord-bot</button>
+          <button type="button" class="demo-tab" data-demo-tab="server" data-demo-i18n="tabServer">🛠️ Se Discord-server</button>
+        </div>
+
+        <div id="demo-panel-bot">
+          <div class="demo-toolbar">
+            <div class="field">
+              <label for="demo-bot-name" data-demo-i18n="botNameLabel">Dit bot-/servernavn (live)</label>
+              <input id="demo-bot-name" type="text" maxlength="40" autocomplete="off" value="NordicRP Bot" placeholder="NordicRP Bot">
+            </div>
+          </div>
+          <div class="demo-bot-layout">
+            <div class="demo-features">
+              <button type="button" class="demo-feature is-active" data-demo-feature="apply">
+                <strong data-demo-i18n="featApply">/ansøg — Ansøgninger</strong>
+                <span data-demo-i18n="featApplyDesc">Fuld politiansøgning med godkend/afvis</span>
+              </button>
+              <button type="button" class="demo-feature" data-demo-feature="ticket">
+                <strong data-demo-i18n="featTicket">/ticket — Support-system</strong>
+                <span data-demo-i18n="featTicketDesc">Ticket-panel, luk og transcript</span>
+              </button>
+              <button type="button" class="demo-feature" data-demo-feature="rank">
+                <strong data-demo-i18n="featRank">/rank — XP &amp; Voice-tid</strong>
+                <span data-demo-i18n="featRankDesc">Level, progress og Top 3</span>
+              </button>
+              <button type="button" class="demo-feature" data-demo-feature="roles">
+                <strong data-demo-i18n="featRoles">Knap-roller &amp; Verificering</strong>
+                <span data-demo-i18n="featRolesDesc">Verificér og vælg roller med ét klik</span>
+              </button>
+            </div>
+            <div>
+              <div id="demo-bot-preview"></div>
+              <details class="demo-try" id="demo-try">
+                <summary data-demo-i18n="tryToggle">Prøv selv / Udfyld felter</summary>
+                <div class="demo-try-grid">
+                  <div class="field"><label for="demo-f-player" data-demo-i18n="fPlayer">Spiller-ID / In-game ID</label><input id="demo-f-player" type="text" maxlength="24"></div>
+                  <div class="field"><label for="demo-f-age" data-demo-i18n="fAge">IRL-alder</label><input id="demo-f-age" type="text" maxlength="24"></div>
+                  <div class="field"><label for="demo-f-char" data-demo-i18n="fChar">Karakternavn</label><input id="demo-f-char" type="text" maxlength="24" value="Unknown" readonly></div>
+                  <div class="field"><label for="demo-f-hours" data-demo-i18n="fHours">Timer i FiveM</label><input id="demo-f-hours" type="text" maxlength="24"></div>
+                  <div class="field field-wide"><label for="demo-f-exp" data-demo-i18n="fExp">Tidligere erfaring</label><input id="demo-f-exp" type="text" maxlength="120"></div>
+                  <div class="field"><label for="demo-f-act" data-demo-i18n="fAct">Aktivitet pr. uge</label><input id="demo-f-act" type="text" maxlength="40"></div>
+                  <div class="field field-wide"><label for="demo-f-why" data-demo-i18n="fWhy">Hvorfor vil du være politi?</label><textarea id="demo-f-why" maxlength="280" rows="3"></textarea></div>
+                  <div class="field field-wide"><label for="demo-f-scene" data-demo-i18n="fScene">RP-scenarie: En bil flygter fra trafikstop</label><textarea id="demo-f-scene" maxlength="280" rows="3"></textarea></div>
+                </div>
+              </details>
+              <button type="button" class="demo-reset" data-demo-action="reset" data-demo-i18n="reset">Nulstil demo</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="demo-panel-server" hidden>
+          <div class="demo-pills" style="margin-bottom:12px">
+            <button type="button" class="demo-pill is-active" data-demo-preset="fivem" data-demo-i18n="presetFivem">🚓 FiveM-Discord (200 kr.)</button>
+            <button type="button" class="demo-pill" data-demo-preset="gaming" data-demo-i18n="presetGaming">🎮 Gaming-server (150 kr.)</button>
+            <button type="button" class="demo-pill" data-demo-preset="community" data-demo-i18n="presetCommunity">💬 Community-server (150 kr.)</button>
+          </div>
+          <div class="demo-toolbar">
+            <div class="field">
+              <label for="demo-server-name" data-demo-i18n="serverNameLabel">Dit servernavn (live)</label>
+              <input id="demo-server-name" type="text" maxlength="40" autocomplete="off" value="NordicRP" placeholder="NordicRP">
+            </div>
+          </div>
+          <div id="demo-server-preview"></div>
+        </div>
       </div>
     </section>
 
@@ -838,6 +917,7 @@
     <p class="noscript">Slå JavaScript til for at se totalen og kopiere bestillingen.</p>
   </noscript>
 
-  <script src="script.js?v=8" defer></script>
+  <script src="script.js?v=9" defer></script>
+  <script src="demo.js?v=9" defer></script>
 </body>
 </html>
