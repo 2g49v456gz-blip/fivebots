@@ -27,10 +27,15 @@ const READY_BOT_LATER_PRICES = {
 const LANG_STORAGE_KEY = 'fivebots_lang';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const FEATURE_UNIT_PRICE = 49;
+const FEATURE_DISCOUNT_MIN = 4;
+const FEATURE_DISCOUNT_RATE = 0.8;
+const FEATURE_PRICE_CAP = 299;
+
 const TRANSLATIONS = {
   da: {
     pageTitle: 'Køb Discord bot & færdig Discord server — FiveM, skræddersyet bot | FiveBots.dk',
-    pageDesc: 'Køb Discord bot og færdig Discord server hos FiveBots. Skræddersyet Discord bot fra 49 kr. pr. funktion, færdige servere fra 150 kr., Server + Bot fra 249 kr. og FiveM Discord + Bot til 349 kr. Discord bot opsætning og små tilpasninger fra 10 kr.',
+    pageDesc: 'Køb Discord bot og færdig Discord server hos FiveBots. Skræddersyet Discord bot fra 49 kr. pr. funktion, 20% rabat ved 4+ funktioner og max 299 kr. for alle. Færdige servere fra 150 kr., Server + Bot fra 249 kr. og FiveM Discord + Bot til 349 kr.',
     'nav.aria': 'Siden',
     'nav.features': 'Funktioner',
     'nav.servers': 'Servere',
@@ -42,7 +47,7 @@ const TRANSLATIONS = {
     'nav.order': 'Forespørg',
     'hero.kicker': 'FiveM · Gaming · Community',
     'hero.tagline': 'Discord-bots og færdige Discord-servere. Engangskøb, intet abonnement.',
-    'hero.lead': 'Sæt din egen bot sammen til 49 kr. pr. funktion, vælg en samlet pakke med server + bot, eller køb en komplet Discord-server klar til brug. Engangsbetaling, intet abonnement.',
+    'hero.lead': 'Sæt din egen bot sammen til 49 kr. pr. funktion. Vælg 4+ og få 20% rabat — alle funktioner koster max 299 kr. Du kan også vælge en samlet pakke med server + bot, eller købe en komplet Discord-server klar til brug. Engangsbetaling, intet abonnement.',
     'hero.ctaBot': 'Sammensæt din bot',
     'hero.ctaServer': 'Køb en Discord-server',
     'hero.ctaReady': 'Samlede pakker',
@@ -53,9 +58,17 @@ const TRANSLATIONS = {
     'mock.tag1': 'Ansøgninger',
     'mock.tag2': 'Tickets',
     'mock.tag3': 'Whitelist',
+    'why.kicker': 'FiveBots',
+    'why.title': 'Derfor FiveBots',
+    'why.c1.title': 'Din helt egen bot',
+    'why.c1.desc': 'Eget navn, eget profilbillede/logo og ingen fremmed reklame.',
+    'why.c2.title': '100% dansk & skræddersyet',
+    'why.c2.desc': 'Alt sættes op på dansk og kan tilpasses præcis jeres server.',
+    'why.c3.title': 'Engangskøb, intet abonnement',
+    'why.c3.desc': 'Betal én gang med MobilePay (max 299 kr. for fuld bot) i stedet for dyre månedlige eller 700 kr.+ standard-bots.',
     'features.kicker': 'Konfigurator',
     'features.title': 'Vælg funktioner',
-    'features.subtitle': 'Sæt flueben ved det, din server skal kunne. Prisen opdateres med det samme. Hver funktion koster 49 kr. som engangsbetaling. Intet abonnement.',
+    'features.subtitle': 'Sæt flueben ved det, din server skal kunne. Prisen opdateres med det samme. Hver funktion koster 49 kr. Vælg 4+ og få 20% rabat. Alle funktioner koster max 299 kr. Engangsbetaling, intet abonnement.',
     'feat.applications.name': 'Ansøgninger',
     'feat.applications.desc': 'Politi, EMS, mekaniker og bander. Spillere skriver /ansøg på Discorden for at ansøge, og staff kan godkende eller afvise.',
     'feat.tickets.name': 'Ticket-system',
@@ -74,6 +87,23 @@ const TRANSLATIONS = {
     'feat.giveaways.desc': 'Giveaways og afstemninger, som medlemmerne kan deltage i.',
     'feat.jobs.name': 'Jobpanel',
     'feat.jobs.desc': 'Politi, EMS og vagtplan.',
+    'feat.xp.name': 'XP, Levels & voice-tid',
+    'feat.xp.desc': 'Medlemmer optjener XP i tekst og voice med Top-lister og automatiske level-roller.',
+    'feat.automod.name': 'Auto-mod & anti-spam',
+    'feat.automod.desc': 'Blokerer automatisk spam, caps, uønskede links og giver automatisk timeout.',
+    'feat.roles.name': 'Knap- & reaktionsroller',
+    'feat.roles.desc': 'Medlemmer vælger selv spil, ping-roller og farver med ét klik på knapper.',
+    'feat.tempvoice.name': 'Midlertidige voice-kanaler',
+    'feat.tempvoice.desc': '"Join to Create"-kanaler, der automatisk opretter og rydder op efter medlemmers egne voice-rum.',
+    'feat.suggestions.name': 'Forslagskanal med stemmer',
+    'feat.suggestions.desc': 'Medlemmer indsender idéer med 👍/👎-afstemning, og staff kan markere Godkendt/Afvist.',
+    'feat.commands.name': 'Custom kommandoer & embeds',
+    'feat.commands.desc': 'Lav egne /kommandoer og flotte info-beskeder uden kodning.',
+    'feat.verify.name': 'Verificering & anti-raid',
+    'feat.verify.desc': 'Klik-verificering for nye medlemmer der holder spam-bots og raids ude.',
+    'discount.hint': 'Vælg 4+ for 20% rabat · max 299 kr. for alle',
+    'discount.active': '20% mængderabat aktiveret — du sparer {saved}',
+    'discount.cap': 'Alt-i-én prisloft aktiveret — max 299 kr. (du sparer {saved})',
     'addon.heading': 'Tilvalg',
     'addon.setup.name': 'Hjælp til opsætning',
     'addon.setup.desc': 'Vi hjælper dig med at få botten kørende på din egen PC eller server via skærmdeling på Discord.',
@@ -180,7 +210,7 @@ const TRANSLATIONS = {
     'faq.kicker': 'FAQ',
     'faq.title': 'Ofte stillede spørgsmål',
     'faq.q1': 'Hvad koster en skræddersyet Discord bot?',
-    'faq.a1': 'En skræddersyet Discord bot koster 49 kr. pr. funktion i beregneren, eller du kan vælge en færdig Server + Bot-pakke fra 249 kr. Små tilpasninger starter fra 10 kr.',
+    'faq.a1': 'En skræddersyet Discord bot koster 49 kr. pr. funktion i beregneren. Vælger du 4 eller flere funktioner, får du 20% mængderabat, og bot-funktionerne koster aldrig mere end 299 kr. i alt. Du kan også vælge en færdig Server + Bot-pakke fra 249 kr. Små tilpasninger starter fra 10 kr.',
     'faq.q2': 'Kan jeg købe en færdig Discord server til gaming, community eller FiveM?',
     'faq.a2': 'Ja. Færdige Discord-servere til gaming og community koster fra 150 kr., og en FiveM Discord server fra 200 kr. Komplette Server + Bot-pakker starter fra 249 kr., og FiveM Discord + Bot koster 349 kr.',
     'faq.q3': 'Hvad indeholder en FiveM Discord server?',
@@ -189,12 +219,14 @@ const TRANSLATIONS = {
     'faq.a4': 'Åbn en uforpligtende ticket på FiveBots Discord-serveren. Vi aftaler præcis ønsker og endelig pris, før noget er bindende.',
     'faq.q5': 'Kan I lave små tilpasninger eller tilvalg?',
     'faq.a5': 'Ja. Små tilpasninger og tilvalg starter fra 10 kr., og prisen aftales altid på forhånd på Discord.',
+    'faq.q6': 'Hvordan virker mængderabat og Alt-i-én prisloftet?',
+    'faq.a6': '1–3 bot-funktioner koster 49 kr. pr. stk. Fra 4 funktioner får du 20% mængderabat. Uanset hvor mange af de 16 funktioner du vælger, koster bot-funktionerne aldrig mere end 299 kr. Tilvalg som opsætningshjælp og en valgt Discord-server eller Server + Bot-pakke lægges stadig oveni.',
     'dock.aria': 'Din forespørgsel',
     'modal.close': 'Luk',
   },
   en: {
     pageTitle: 'Buy a Discord bot & ready-made Discord server — FiveM, custom bot | FiveBots.dk',
-    pageDesc: 'Buy a Discord bot and ready-made Discord server from FiveBots. Custom Discord bot from 49 DKK per feature, ready-made servers from 150 DKK, Server + Bot bundles from 249 DKK, and FiveM Discord + Bot for 349 DKK. Discord bot setup and small customizations from 10 DKK.',
+    pageDesc: 'Buy a Discord bot and ready-made Discord server from FiveBots. Custom Discord bot from 49 DKK per feature, 20% off with 4+ features, and max 299 DKK for all. Ready-made servers from 150 DKK, Server + Bot bundles from 249 DKK, and FiveM Discord + Bot for 349 DKK.',
     'nav.aria': 'Page navigation',
     'nav.features': 'Features',
     'nav.servers': 'Servers',
@@ -206,7 +238,7 @@ const TRANSLATIONS = {
     'nav.order': 'Inquire',
     'hero.kicker': 'FiveM · Gaming · Community',
     'hero.tagline': 'Discord bots & ready-made Discord servers. One-time purchase, no subscription.',
-    'hero.lead': 'Build your own bot at 49 DKK per feature, pick a complete Server + Bot bundle, or get a complete Discord server ready from day one. One-time payment, no subscription.',
+    'hero.lead': 'Build your own bot at 49 DKK per feature. Pick 4+ and get 20% off — all features cost max 299 DKK. You can also choose a complete Server + Bot bundle, or get a complete Discord server ready from day one. One-time payment, no subscription.',
     'hero.ctaBot': 'Build your bot',
     'hero.ctaServer': 'Buy a Discord server',
     'hero.ctaReady': 'Complete bundles',
@@ -217,9 +249,17 @@ const TRANSLATIONS = {
     'mock.tag1': 'Applications',
     'mock.tag2': 'Tickets',
     'mock.tag3': 'Whitelist',
+    'why.kicker': 'FiveBots',
+    'why.title': 'Why FiveBots',
+    'why.c1.title': 'Your own bot',
+    'why.c1.desc': 'Your own name, profile picture/logo, and no third-party ads.',
+    'why.c2.title': '100% Danish & tailored',
+    'why.c2.desc': 'Everything is set up in Danish and can be tailored exactly to your server.',
+    'why.c3.title': 'One-time purchase, no subscription',
+    'why.c3.desc': 'Pay once with MobilePay (max 299 DKK for a full bot) instead of expensive monthly fees or 700 DKK+ standard bots.',
     'features.kicker': 'Configurator',
     'features.title': 'Pick features',
-    'features.subtitle': 'Check the features your server needs. The total updates instantly. Every feature is 49 DKK as a one-time payment. No subscription.',
+    'features.subtitle': 'Check the features your server needs. The total updates instantly. Every feature is 49 DKK. Pick 4+ and get 20% off. All features cost max 299 DKK. One-time payment, no subscription.',
     'feat.applications.name': 'Applications',
     'feat.applications.desc': 'Police, EMS, mechanic & gangs. Players type /ansøg on Discord — the slash-command to apply — and staff can approve or deny.',
     'feat.tickets.name': 'Ticket system',
@@ -238,6 +278,23 @@ const TRANSLATIONS = {
     'feat.giveaways.desc': 'Interactive giveaways and polls for your community members.',
     'feat.jobs.name': 'Job panel',
     'feat.jobs.desc': 'Police, EMS, and duty roster management.',
+    'feat.xp.name': 'XP, Levels & voice time',
+    'feat.xp.desc': 'Members earn XP in text and voice with leaderboards and automatic level roles.',
+    'feat.automod.name': 'Auto-mod & anti-spam',
+    'feat.automod.desc': 'Automatically blocks spam, caps, unwanted links, and applies a timeout.',
+    'feat.roles.name': 'Button & reaction roles',
+    'feat.roles.desc': 'Members pick games, ping roles, and colors with one click on buttons.',
+    'feat.tempvoice.name': 'Temporary voice channels',
+    'feat.tempvoice.desc': '"Join to Create" channels that automatically create and clean up members\' own voice rooms.',
+    'feat.suggestions.name': 'Suggestion channel with votes',
+    'feat.suggestions.desc': 'Members submit ideas with 👍/👎 voting, and staff can mark Approved/Rejected.',
+    'feat.commands.name': 'Custom commands & embeds',
+    'feat.commands.desc': 'Create your own /commands and polished info messages without coding.',
+    'feat.verify.name': 'Verification & anti-raid',
+    'feat.verify.desc': 'Click verification for new members that keeps spam bots and raids out.',
+    'discount.hint': 'Pick 4+ for 20% off · max 299 DKK for all',
+    'discount.active': '20% volume discount active — you save {saved}',
+    'discount.cap': 'All-in-one price cap active — max 299 DKK (you save {saved})',
     'addon.heading': 'Add-on',
     'addon.setup.name': 'Setup help',
     'addon.setup.desc': 'We help you get the bot running on your own PC or VPS over Discord screen share.',
@@ -344,7 +401,7 @@ const TRANSLATIONS = {
     'faq.kicker': 'FAQ',
     'faq.title': 'Frequently asked questions',
     'faq.q1': 'What does a custom Discord bot cost?',
-    'faq.a1': 'A custom Discord bot costs 49 DKK per feature in the calculator, or you can choose a ready-made Server + Bot bundle from 249 DKK. Small customizations start from 10 DKK.',
+    'faq.a1': 'A custom Discord bot costs 49 DKK per feature in the calculator. Pick 4 or more features and you get 20% volume discount, and the bot features never cost more than 299 DKK in total. You can also choose a ready-made Server + Bot bundle from 249 DKK. Small customizations start from 10 DKK.',
     'faq.q2': 'Can I buy a ready-made Discord server for gaming, community or FiveM?',
     'faq.a2': 'Yes. Ready-made Discord servers for gaming and community start from 150 DKK, and a FiveM Discord server from 200 DKK. Complete Server + Bot bundles start from 249 DKK, and FiveM Discord + Bot is 349 DKK.',
     'faq.q3': 'What does a FiveM Discord server include?',
@@ -353,6 +410,8 @@ const TRANSLATIONS = {
     'faq.a4': 'Open a non-binding ticket on the FiveBots Discord server. We agree the exact wishes and final price before anything is binding.',
     'faq.q5': 'Can you do small customizations or add-ons?',
     'faq.a5': 'Yes. Small customizations and add-ons start from 10 DKK, and the price is always agreed in advance on Discord.',
+    'faq.q6': 'How do the volume discount and all-in-one price cap work?',
+    'faq.a6': '1–3 bot features cost 49 DKK each. From 4 features you get 20% volume discount. No matter how many of the 16 features you pick, the bot features never cost more than 299 DKK. Add-ons such as setup help and a selected Discord server or Server + Bot bundle are still added on top.',
     'dock.aria': 'Your inquiry',
     'modal.close': 'Close',
   },
@@ -1016,6 +1075,49 @@ function selectedServer() {
   };
 }
 
+function featurePricing(count) {
+  const raw = count * FEATURE_UNIT_PRICE;
+  if (count <= 0) {
+    return { count: 0, raw: 0, afterDiscount: 0, final: 0, savings: 0, kind: 'none' };
+  }
+
+  const afterDiscount = count >= FEATURE_DISCOUNT_MIN ? Math.round(raw * FEATURE_DISCOUNT_RATE) : raw;
+  const final = Math.min(afterDiscount, FEATURE_PRICE_CAP);
+  const savings = raw - final;
+  let kind = 'full';
+  if (afterDiscount > FEATURE_PRICE_CAP) kind = 'cap';
+  else if (count >= FEATURE_DISCOUNT_MIN) kind = 'discount';
+  else if (count >= 2) kind = 'hint';
+
+  return { count, raw, afterDiscount, final, savings, kind };
+}
+
+function discountMessage(pricing) {
+  if (!pricing || pricing.kind === 'none' || pricing.kind === 'full') return '';
+  if (pricing.kind === 'hint') return t('discount.hint');
+  if (pricing.kind === 'cap') return t('discount.cap').replace('{saved}', money(pricing.savings));
+  return t('discount.active').replace('{saved}', money(pricing.savings));
+}
+
+function updateDiscountBanners(pricing) {
+  const message = discountMessage(pricing);
+  const kindClass = pricing.kind === 'hint' ? 'is-hint' : pricing.kind === 'discount' || pricing.kind === 'cap' ? 'is-active' : '';
+
+  ['features-discount', 'order-discount'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-hint', 'is-active');
+    if (!message) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.hidden = false;
+    el.textContent = message;
+    if (kindClass) el.classList.add(kindClass);
+  });
+}
+
 function countLabel(featureCount, readyBotCount, hasSetup, hasServer) {
   const en = currentLang === 'en';
   if (featureCount === 0 && readyBotCount === 0 && !hasServer) {
@@ -1053,8 +1155,10 @@ function buildSummary() {
   const discord = clean(document.getElementById('discord-name').value);
   const serverName = clean(document.getElementById('server-name').value);
   const details = server && server.from ? customDetails() : null;
+  const pricing = featurePricing(features.length);
   const total =
-    [...features, ...readyBots, ...addons].reduce((sum, item) => sum + item.price, 0) +
+    pricing.final +
+    [...readyBots, ...addons].reduce((sum, item) => sum + item.price, 0) +
     (server ? server.price : 0);
   const from = Boolean(server && server.from);
   const lines = [en ? 'FiveBots inquiry' : 'FiveBots-forespørgsel'];
@@ -1063,6 +1167,22 @@ function buildSummary() {
     lines.push('', en ? 'Features:' : 'Funktioner:');
     if (features.length === 0) lines.push(en ? '- (none selected)' : '- (ingen valgt)');
     features.forEach((item) => lines.push('- ' + item.label + ' (' + money(item.price) + ')'));
+    if (features.length > 0) {
+      lines.push((en ? 'Features subtotal: ' : 'Funktioner i alt: ') + money(pricing.raw));
+      if (pricing.kind === 'discount') {
+        lines.push(
+          (en ? 'Volume discount: 20% — you save ' : 'Mængderabat: 20% — du sparer ') + money(pricing.savings)
+        );
+        lines.push((en ? 'Features after discount: ' : 'Funktioner efter rabat: ') + money(pricing.final));
+      } else if (pricing.kind === 'cap') {
+        lines.push(
+          (en
+            ? 'All-in-one price cap: max 299 DKK — you save '
+            : 'Alt-i-én prisloft: max 299 kr. — du sparer ') + money(pricing.savings)
+        );
+        lines.push((en ? 'Features after price cap: ' : 'Funktioner efter prisloft: ') + money(pricing.final));
+      }
+    }
   }
 
   if (readyBots.length > 0) {
@@ -1107,7 +1227,7 @@ function buildSummary() {
     );
   }
 
-  return { text: lines.join('\n'), total, from, features, readyBots, addons, server, details, discord, serverName };
+  return { text: lines.join('\n'), total, from, features, readyBots, addons, server, details, discord, serverName, pricing };
 }
 
 function render() {
@@ -1123,6 +1243,7 @@ function render() {
     state.addons.length > 0,
     Boolean(state.server)
   );
+  updateDiscountBanners(state.pricing);
 
   const hasSelection = state.features.length > 0 || state.readyBots.length > 0 || Boolean(state.server);
   const dockButton = document.getElementById('dock-go');
