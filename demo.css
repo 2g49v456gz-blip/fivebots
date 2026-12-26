@@ -215,8 +215,17 @@
 }
 
 .dc-rail-home {
-  background: #5865f2;
+  background: #15161a;
   color: white;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.dc-rail-home img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   border-radius: 14px;
 }
 

@@ -992,7 +992,7 @@
       '</div>' +
       '<div class="dc-window' + (state.channelsOpen ? ' channels-open' : '') + (state.membersOpen ? ' members-open' : '') + '">' +
       '<aside class="dc-rail" aria-hidden="true">' +
-      '<div class="dc-rail-icon dc-rail-home">5</div>' +
+      '<div class="dc-rail-icon dc-rail-home"><img src="assets/logo-mark.png" width="40" height="40" alt=""></div>' +
       '<div class="dc-rail-icon is-active" data-server-initials>' + esc(initials(server)) + '</div>' +
       '<div class="dc-rail-icon">RP</div></aside>' +
       '<aside class="dc-channels"><div class="dc-server-head" data-server-name>' + esc(server) + '</div>' +
